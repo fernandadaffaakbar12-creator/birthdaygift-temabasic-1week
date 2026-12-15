@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
     const PARTICLE_COUNT = 80;
-    const LOVE_TEXTS = ['I love you', 'fitria', 'pangestuti', 'ily', '♡', 'luv u', 'fitria', 'pangestuti'];
+    const LOVE_TEXTS = ['I love you', 'pricilia', 'desmarani', 'ily', '♡', 'luv u', 'pricilia', 'desmarani'];
 
     // Parametric heart shape formula
     function heartX(t) {
@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "2612";
+        const SECRET_PIN = "170726";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -281,7 +281,7 @@
 
         if (pinInput) {
             pinInput.addEventListener('input', function () {
-                if (pinInput.value.length === 4) {
+                if (pinInput.value.length === SECRET_PIN.length) {
                     // Delay sedikit agar digit terakhir terasa diketik
                     setTimeout(() => {
                         if (pinInput.value === SECRET_PIN) {
@@ -459,65 +459,412 @@ function tutupModal() {
 }
 
 // ==========================================
-// 2. FUNGSI KADO & PEMUTAR MUSIK LATAR
+// 2. FUNGSI KADO & TRANSISI SINEMATIK KE KONTEN UTAMA
 // ==========================================
+let sedangTransisiKado = false;
+
 function bukaKado() {
-    buatHujanBunga();
+    if (sedangTransisiKado) return;
+    sedangTransisiKado = true;
 
-    const flash = document.getElementById('flash-light');
-    if (flash) flash.classList.add('flash-active');
+    const landingPage = document.getElementById('landing-page');
+    const mainContent = document.getElementById('main-content');
+    const bouquetContainer = document.querySelector('.bouquet-container');
+    const bouquetImg = document.querySelector('.bouquet-img');
+    const stage = document.getElementById('gift-transition-stage');
 
-    // --- MULAI MUSIK & MUNCULKAN POP-UP ---
+    // --- 1. MULAI MUSIK LANGSUNG SAAT KLIK (Aman dari blokir autoplay) ---
     const bgMusic = document.getElementById('bg-music');
     const musicPopup = document.getElementById('music-popup');
 
-    // Putar musiknya
     if (bgMusic) {
-        bgMusic.play().catch(error => {
+        try {
+            bgMusic.volume = 0.2;
+        } catch (e) { /* iOS Safari read-only volume */ }
+
+        bgMusic.play().then(() => {
+            // Swell volume bertahap agar terasa sinematik
+            let vol = 0.2;
+            const volTimer = setInterval(() => {
+                vol = Math.min(1, vol + 0.08);
+                try {
+                    bgMusic.volume = vol;
+                } catch (e) {
+                    clearInterval(volTimer);
+                }
+                if (vol >= 1) clearInterval(volTimer);
+            }, 140);
+        }).catch(() => {
             console.log("Browser memblokir autoplay, tidak masalah.");
         });
     }
 
-    // Munculkan notifikasi pop-up dari bawah layar
+    // --- 2. HITUNG TITIK PUSAT KUCING/BOUQUET ---
+    let originX = window.innerWidth / 2;
+    let originY = window.innerHeight / 2;
+    if (bouquetImg) {
+        const rect = bouquetImg.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+            originX = rect.left + rect.width / 2;
+            originY = rect.top + rect.height / 2;
+        }
+    }
+
+    // Animasi kucing bercahaya & melayang naik
+    if (bouquetContainer) {
+        bouquetContainer.classList.add('bouquet-awakening');
+    }
+
+    // Aktifkan stage transisi kosmik & portal hati
+    if (stage) {
+        stage.style.setProperty('--origin-x', originX + 'px');
+        stage.style.setProperty('--origin-y', originY + 'px');
+        stage.classList.add('is-active');
+    }
+
+    // Jalankan mesin partikel 60fps (Supernova Kelopak + Hati + Warp Bintang)
+    jalankanCanvasTransisiKado(originX, originY);
+
+    // --- 3. SAAT PUNCAK CAHAYA ROSE-GOLD PORTAL: BUKA HALAMAN UTAMA ---
+    setTimeout(() => {
+        if (landingPage) landingPage.style.display = 'none';
+        window.scrollTo(0, 0);
+
+        if (mainContent) {
+            mainContent.classList.remove('hidden');
+            const firstSlide = mainContent.querySelector('.slide');
+            if (firstSlide) {
+                firstSlide.classList.add('first-slide-cinema');
+                setTimeout(() => {
+                    firstSlide.classList.remove('first-slide-cinema');
+                }, 1800);
+            }
+        }
+
+        jalankanAnimasiScroll();
+        buatHujanBunga();
+    }, 2100);
+
+    // Munculkan pop-up Now Playing saat kartu pertama mulai terbuka
     if (musicPopup) {
         setTimeout(() => {
             musicPopup.classList.add('show-music');
-        }, 1000);
+        }, 2650);
     }
-    // --------------------------------------
 
+    // --- 4. BERSIHKAN OVERLAY TRANSISI SETELAH TIRAI CAHAYA MEMUDAR ---
     setTimeout(() => {
-        const landingPage = document.getElementById('landing-page');
-        const mainContent = document.getElementById('main-content');
+        if (stage) {
+            stage.classList.remove('is-active');
+        }
+    }, 3450);
+}
 
-        if (landingPage) landingPage.style.display = 'none';
-        if (mainContent) mainContent.classList.remove('hidden');
+function jalankanCanvasTransisiKado(originX, originY) {
+    const canvas = document.getElementById('transition-warp-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-        jalankanAnimasiScroll();
-    }, 450);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+
+    function resizeCanvas() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+
+    const isMobile = vw < 600;
+    const burstCount = isMobile ? 68 : 105;
+    const warpCount = isMobile ? 55 : 85;
+    const maxRadius = Math.hypot(vw, vh) * 0.75;
+
+    const palette = [
+        '#fff0f5', // Soft pearl blush
+        '#ffb6c1', // Baby pink
+        '#ff8da8', // Rose pink
+        '#ffe49e', // Champagne gold
+        '#ffd6e7', // Pastel sakura
+        '#e5c3ff'  // Soft cosmic lilac
+    ];
+
+    // 1. Gelombang kejut bercahaya (Shockwave Rings)
+    const shockwaves = [
+        { delay: 0, radius: 10, speed: isMobile ? 11 : 15, alpha: 0.9, width: 3.5, color: '#fff0f5' },
+        { delay: 140, radius: 6, speed: isMobile ? 8.5 : 11.5, alpha: 0.8, width: 2.5, color: '#ffb6c1' },
+        { delay: 300, radius: 6, speed: isMobile ? 6.5 : 9, alpha: 0.75, width: 2, color: '#ffe49e' }
+    ];
+
+    // 2. Ledakan partikel kelopak sakura, hati, & kilau bintang dari kucing
+    const types = ['petal', 'petal', 'heart', 'star', 'orb'];
+    const burstParticles = [];
+    for (let i = 0; i < burstCount; i++) {
+        const angle = (Math.PI * 2 * i) / burstCount + (Math.random() - 0.5) * 0.25;
+        const speed = 2.5 + Math.random() * (isMobile ? 9.5 : 13.5);
+        burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 5 + Math.random() * 9,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.12,
+            swirl: (Math.random() > 0.5 ? 1 : -1) * (0.012 + Math.random() * 0.018),
+            drag: 0.962 + Math.random() * 0.018,
+            alpha: 0.85 + Math.random() * 0.15,
+            decay: 0.0045 + Math.random() * 0.005,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            type: types[Math.floor(Math.random() * types.length)]
+        });
+    }
+
+    // 3. Lorong Warp Bintang Kosmik (3D Starlight Tunnel menuju Portal Hati)
+    const warpStars = [];
+    for (let i = 0; i < warpCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const dist = 25 + Math.random() * (Math.min(vw, vh) * 0.52);
+        warpStars.push({
+            cos: Math.cos(theta),
+            sin: Math.sin(theta),
+            baseDist: dist,
+            z: 0.15 + Math.random() * 0.85,
+            speed: 0.014 + Math.random() * 0.022,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            thickness: 1.1 + Math.random() * 1.9
+        });
+    }
+
+    function drawMiniHeart(size) {
+        const s = size * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.85);
+        ctx.bezierCurveTo(-s * 1.3, -s * 0.1, -s * 0.7, -s * 1.2, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.7, -s * 1.2, s * 1.3, -s * 0.1, 0, s * 0.85);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    function drawSakuraPetal(size) {
+        const w = size * 0.52;
+        const h = size * 0.95;
+        ctx.beginPath();
+        ctx.moveTo(0, h * 0.5);
+        ctx.bezierCurveTo(-w * 1.15, h * 0.15, -w * 0.95, -h * 0.65, -w * 0.18, -h * 0.5);
+        ctx.lineTo(0, -h * 0.32);
+        ctx.lineTo(w * 0.18, -h * 0.5);
+        ctx.bezierCurveTo(w * 0.95, -h * 0.65, w * 1.15, h * 0.15, 0, h * 0.5);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    function drawFourPointStar(size) {
+        const outer = size * 0.75;
+        const inner = outer * 0.24;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+            const r = i % 2 === 0 ? outer : inner;
+            const a = (i * Math.PI) / 4;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+            else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    const startTime = performance.now();
+    const totalDuration = 3150;
+
+    function animate(now) {
+        const elapsed = now - startTime;
+        if (elapsed > totalDuration) {
+            ctx.clearRect(0, 0, vw, vh);
+            return;
+        }
+
+        ctx.clearRect(0, 0, vw, vh);
+
+        // A. Render Shockwave Rings
+        for (let i = 0; i < shockwaves.length; i++) {
+            const sw = shockwaves[i];
+            if (elapsed < sw.delay) continue;
+            sw.radius += sw.speed;
+            sw.speed *= 0.975;
+            const progress = Math.min(1, sw.radius / maxRadius);
+            const alpha = sw.alpha * (1 - progress);
+
+            if (alpha > 0.01) {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = sw.color;
+                ctx.lineWidth = sw.width * (1 - progress * 0.5);
+                ctx.shadowBlur = 16;
+                ctx.shadowColor = sw.color;
+                ctx.beginPath();
+                ctx.arc(originX, originY, sw.radius, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+        }
+
+        // B. Render Warp Tunnel Streaks (aktif mulai 420ms -> 2400ms)
+        if (elapsed > 420 && elapsed < 2450) {
+            const warpFadeIn = Math.min(1, (elapsed - 420) / 450);
+            const warpFadeOut = elapsed > 1950 ? Math.max(0, 1 - (elapsed - 1950) / 500) : 1;
+            const warpOpacity = warpFadeIn * warpFadeOut;
+            const cx = vw / 2;
+            const cy = vh / 2;
+            const accel = elapsed > 1550 ? 2.1 : 1.0;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+            for (let i = 0; i < warpStars.length; i++) {
+                const st = warpStars[i];
+                const prevZ = st.z;
+                st.z -= st.speed * accel;
+                if (st.z <= 0.06) {
+                    st.z = 0.95;
+                    continue;
+                }
+
+                const r1 = st.baseDist / prevZ;
+                const r2 = st.baseDist / st.z;
+                const x1 = cx + st.cos * r1;
+                const y1 = cy + st.sin * r1;
+                const x2 = cx + st.cos * r2;
+                const y2 = cy + st.sin * r2;
+
+                ctx.globalAlpha = warpOpacity * Math.min(1, (1 - st.z) * 1.25);
+                ctx.strokeStyle = st.color;
+                ctx.lineWidth = st.thickness * (1.15 - st.z * 0.6);
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // C. Render Supernova Burst Particles
+        for (let i = 0; i < burstParticles.length; i++) {
+            const p = burstParticles[i];
+            if (p.alpha <= 0.01) continue;
+
+            // Swirl lembut + hambatan udara
+            const cosS = Math.cos(p.swirl);
+            const sinS = Math.sin(p.swirl);
+            const nvx = (p.vx * cosS - p.vy * sinS) * p.drag;
+            const nvy = (p.vx * sinS + p.vy * cosS) * p.drag;
+            p.vx = nvx;
+            p.vy = nvy - 0.025; // sedikit melayang ke atas
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+
+            if (elapsed > 600) {
+                p.alpha -= p.decay;
+            }
+
+            if (p.alpha <= 0.01) continue;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = p.color;
+
+            if (p.type === 'heart') {
+                drawMiniHeart(p.size);
+            } else if (p.type === 'petal') {
+                drawSakuraPetal(p.size);
+            } else if (p.type === 'star') {
+                drawFourPointStar(p.size);
+            } else {
+                ctx.beginPath();
+                ctx.arc(0, 0, p.size * 0.32, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
 }
 
 function buatHujanBunga() {
     const container = document.getElementById('flower-rain');
     if (!container) return;
 
-    const bungaPilihan = ['🌸', '🌺', '🌷', '✨', '💖'];
+    const isMobile = window.innerWidth < 600;
+    const petalTotal = isMobile ? 28 : 44;
+    const sparkleTotal = isMobile ? 14 : 22;
+    const fragment = document.createDocumentFragment();
 
-    for (let i = 0; i < 40; i++) {
-        const petal = document.createElement('div');
-        petal.classList.add('petal');
+    // 1. Kelopak Sakura 3D Melayang Lembut (Afterglow)
+    for (let i = 0; i < petalTotal; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'sakura-petal-wrap';
 
-        petal.innerText = bungaPilihan[Math.floor(Math.random() * bungaPilihan.length)];
-        petal.style.left = Math.random() * 100 + 'vw';
-        petal.style.animationDuration = (Math.random() * 3 + 2) + 's';
-        petal.style.animationDelay = (Math.random() * 1) + 's';
+        const shape = document.createElement('span');
+        shape.className = 'sakura-petal-shape';
+        if (i % 4 === 0) shape.classList.add('petal-gold-tint');
+        else if (i % 3 === 0) shape.classList.add('petal-deep-rose');
 
-        container.appendChild(petal);
+        const size = 11 + Math.random() * 11;
+        const fallDur = 3.8 + Math.random() * 3.2;
+        const swayDur = 1.8 + Math.random() * 1.6;
+        const delay = Math.random() * 1.9;
+        const driftX = (-45 + Math.random() * 90).toFixed(1) + 'px';
+
+        wrap.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+        wrap.style.setProperty('--drift-x', driftX);
+        wrap.style.animationDuration = fallDur.toFixed(2) + 's';
+        wrap.style.animationDelay = delay.toFixed(2) + 's';
+
+        shape.style.width = size.toFixed(1) + 'px';
+        shape.style.height = (size * 1.32).toFixed(1) + 'px';
+        shape.style.animationDuration = swayDur.toFixed(2) + 's';
+        shape.style.animationDelay = (Math.random() * 0.8).toFixed(2) + 's';
+
+        wrap.appendChild(shape);
+        fragment.appendChild(wrap);
 
         setTimeout(() => {
-            petal.remove();
-        }, 6000);
+            wrap.remove();
+        }, (fallDur + delay + 0.4) * 1000);
     }
+
+    // 2. Debu Bintang Keemasan & Hati Mungil Bercahaya
+    const symbols = ['✦', '✧', '♡', '✦'];
+    for (let j = 0; j < sparkleTotal; j++) {
+        const glint = document.createElement('div');
+        glint.className = 'sakura-stardust';
+        glint.textContent = symbols[j % symbols.length];
+
+        const dur = 3.2 + Math.random() * 2.5;
+        const delay = Math.random() * 1.8;
+
+        glint.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+        glint.style.fontSize = (10 + Math.random() * 10).toFixed(0) + 'px';
+        glint.style.animationDuration = dur.toFixed(2) + 's';
+        glint.style.animationDelay = delay.toFixed(2) + 's';
+
+        fragment.appendChild(glint);
+
+        setTimeout(() => {
+            glint.remove();
+        }, (dur + delay + 0.4) * 1000);
+    }
+
+    container.appendChild(fragment);
 }
 
 // ==========================================
@@ -1285,18 +1632,18 @@ function mulaiKembangApi() {
 
     // Jadwal peluncuran kembang api yang elegan & tidak berlebihan (~9.5 detik)
     const jadwal = [
-        { delay: 0,    x: 0.25, y: 0.26, heart: false },
-        { delay: 350,  x: 0.75, y: 0.24, heart: false },
-        { delay: 1100, x: 0.50, y: 0.20, heart: true  },
+        { delay: 0, x: 0.25, y: 0.26, heart: false },
+        { delay: 350, x: 0.75, y: 0.24, heart: false },
+        { delay: 1100, x: 0.50, y: 0.20, heart: true },
         { delay: 1900, x: 0.20, y: 0.32, heart: false },
         { delay: 2500, x: 0.80, y: 0.28, heart: false },
-        { delay: 3400, x: 0.36, y: 0.22, heart: true  },
+        { delay: 3400, x: 0.36, y: 0.22, heart: true },
         { delay: 4200, x: 0.66, y: 0.25, heart: false },
         { delay: 5100, x: 0.24, y: 0.24, heart: false },
-        { delay: 5800, x: 0.76, y: 0.22, heart: true  },
+        { delay: 5800, x: 0.76, y: 0.22, heart: true },
         { delay: 6800, x: 0.50, y: 0.18, heart: false },
         { delay: 7600, x: 0.32, y: 0.27, heart: false },
-        { delay: 8200, x: 0.68, y: 0.25, heart: true  }
+        { delay: 8200, x: 0.68, y: 0.25, heart: true }
     ];
 
     jadwal.forEach((item, idx) => {

@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday Cintaku Fitria Pangestuti!</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <title>Happy Birthday My Love, Pricilia Desmarani!</title>
+    <link rel="stylesheet" href="style.css?v=3">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Nadhif Basalamah - penjaga hati Lirik.mp3" type="audio/mpeg">
+        <source src="audio/Westlife - My Love Lyrics.mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
         <p class="now-playing-top">Now Playing</p>
-        <img src="img/3.jpeg" alt="Album Cover" class="album-cover">
+        <img src="img/2.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="marquee-wrapper">
-                <p class="song-title">Penjaga Hati</p>
+                <p class="song-title">My Love</p>
             </div>
-            <p class="artist-name">Nadhif Basalamah</p>
+            <p class="artist-name">Westlife</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -45,7 +45,39 @@
 
     <div id="flower-rain"></div>
 
-    <div id="flash-light"></div>
+    <!-- Stage Transisi Sinematik Buka Kado (Cat -> Main Content) -->
+    <div id="gift-transition-stage" class="gift-transition-stage" aria-hidden="true">
+        <div class="transition-nebula-bg"></div>
+        <canvas id="transition-warp-canvas" class="transition-warp-canvas"></canvas>
+        <div class="transition-aura-core"></div>
+        <div class="transition-magic-ring ring-outer"></div>
+        <div class="transition-magic-ring ring-inner"></div>
+
+        <div class="transition-heart-portal">
+            <svg viewBox="0 0 200 185" class="heart-portal-svg">
+                <defs>
+                    <linearGradient id="heartPortalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffffff" />
+                        <stop offset="45%" stop-color="#ffb6c1" />
+                        <stop offset="80%" stop-color="#ff8da8" />
+                        <stop offset="100%" stop-color="#ffe49e" />
+                    </linearGradient>
+                </defs>
+                <path class="heart-portal-glow-path"
+                    d="M100 170 C100 170 16 116 16 57 C16 28 40 9 67 9 C84 9 95 18 100 29 C105 18 116 9 133 9 C160 9 184 28 184 57 C184 116 100 170 100 170 Z" />
+                <path class="heart-portal-main-path"
+                    d="M100 170 C100 170 16 116 16 57 C16 28 40 9 67 9 C84 9 95 18 100 29 C105 18 116 9 133 9 C160 9 184 28 184 57 C184 116 100 170 100 170 Z" />
+            </svg>
+        </div>
+
+        <div class="transition-greeting-banner">
+            <span class="transition-ornament">✦ ♡ ✦</span>
+            <p class="transition-banner-title">Special For You</p>
+            <span class="transition-banner-sub">welcome to your little universe</span>
+        </div>
+
+        <div class="transition-bloom-veil"></div>
+    </div>
 
     <!-- Loading Screen: Animasi "I love you" membentuk hati -->
     <div id="love-loading-screen">
@@ -57,9 +89,10 @@
     <div id="pin-screen" style="display: none;">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya tanggal lahir kamu + tanggal lahir aku yaa.</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan + tahun jadian kita yaa.</p>
             <p style="margin-top: 0;">(gamungkin lupa dong)</p>
-            <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
+            <input type="password" id="pin-input" maxlength="6" placeholder="******" inputmode="numeric"
+                pattern="[0-9]*">
         </div>
     </div>
 
@@ -86,7 +119,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #ffffff; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Fitria Pangestuti -</p>
+                Pricilia Desmarani -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini adalah hari yang paling spesial karena di hari ini, semesta membawa kamu ke
                 dunia.</p>
@@ -104,6 +137,7 @@
                 dan cinta yang tulus. Semoga setiap doa yang diam-diam kamu panjatkan menemukan jalannya untuk menjadi
                 kenyataan, setiap usaha yang kamu perjuangkan membuahkan hasil terbaik, dan setiap langkah yang kamu
                 ambil selalu membawa kamu semakin dekat dengan mimpi-mimpimu.</p>
+
             <p class="fade-in-text">Aku juga berharap, apa pun yang akan kamu hadapi ke depannya, kamu tidak pernah
                 merasa sendirian. Semoga aku selalu diberi kesempatan untuk menemani setiap prosesmu—merayakan setiap
                 kebahagiaan, menguatkanmu di saat lelah, dan tetap berjalan di sisimu, bukan hanya di hari-hari yang
@@ -220,7 +254,7 @@
                     <div class="scroll-unroll-inner">
                         <div class="letter-paper-content">
                             <div class="letter-top-ornament">✦ ♡ ✦</div>
-                            <p class="letter-salutation">Dear Fitria, my favorite person ♡</p>
+                            <p class="letter-salutation">Dear my favorite person, Pricilia Desmarani ♡</p>
 
                             <p class="letter-paragraph">
                                 Hai sayang, <em>happy birthday once again</em>. Jujur waktu nulis surat kecil ini, aku
@@ -231,11 +265,11 @@
                             </p>
 
                             <p class="letter-paragraph">
-                                <em>Thank you for simply being you, ya.</em> Makasih udah jadi Fitria yang hangat, yang
-                                perhatian sama hal-hal kecil, dan yang selalu berusaha kuat walaupun kadang harinya lagi
-                                capek banget. <em>You might not always realize it</em>, tapi cara kamu peduli, cara kamu
-                                cerita panjang lebar, sampai cara kamu senyum aja tuh selalu punya cara sendiri buat
-                                bikin hari aku jauh lebih tenang.
+                                <em>Thank you for simply being you, ya.</em> Makasih udah jadi seseorang yang hangat,
+                                yang perhatian sama hal-hal kecil, dan yang selalu berusaha kuat walaupun kadang harinya
+                                lagi capek banget. <em>You might not always realize it</em>, tapi cara kamu peduli, cara
+                                kamu cerita panjang lebar, sampai cara kamu senyum aja tuh selalu punya cara sendiri
+                                buat bikin hari aku jauh lebih tenang.
                             </p>
 
                             <p class="letter-paragraph">
@@ -274,7 +308,7 @@
 
                             <div class="letter-signoff">
                                 <span class="signoff-label">With all my love,</span>
-                                <span class="signoff-name">Bayu Ramadhan Kurnia</span>
+                                <span class="signoff-name">Thoufan Hidayatullah</span>
                             </div>
                         </div>
                     </div>
@@ -305,24 +339,24 @@
             <div class="solar-system">
                 <div class="orbit-track">
 
-                    <div class="planet-card item1" data-caption="Dimsum Saus Tartar">
+                    <div class="planet-card item1" data-caption="Dimsum Mentai">
                         <img src="img/favorite-food.jpg" alt="Food">
                         <p class="planet-caption">Your favorite food</p>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Matcha">
+                    <div class="planet-card item2" data-caption="Stawberry">
                         <img src="img/favorite-drink.jpg" alt="Drink">
                         <p class="planet-caption">Your favorite drink</p>
                     </div>
 
                     <div class="planet-card item3"
-                        data-embed="https://www.youtube.com/embed/gbX9GQTuF80?si=FH-o3_pRMvYgahWt"
-                        data-caption="Nadia Omara">
-                        <img src="img/favorite-yt.jpg" alt="YouTube Video">
-                        <p class="planet-caption">Your favorite Youtube Channel</p>
+                        data-embed="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator&si=ed0c3fa0b064431f"
+                        data-caption="Jatuh Suka - TULUS">
+                        <img src="img/favorite-song.jpg" alt="Favorite Song">
+                        <p class="planet-caption">Your favorite song</p>
                     </div>
 
-                    <div class="planet-card item4" data-caption="Bayu Ramadhan Kurnia">
+                    <div class="planet-card item4" data-caption="Thoufan Hidayatullah">
                         <img src="img/favorite-person.jpeg" alt="Person">
                         <p class="planet-caption">Your favorite person</p>
                     </div>
@@ -376,19 +410,19 @@
             <div class="polaroid-grid">
                 <div class="polaroid">
                     <img src="img/you.jpeg" alt="Foto Pribadi 1">
-                    <p class="caption">You</p>
+                    <p class="caption">I'ts</p>
                 </div>
                 <div class="polaroid">
                     <img src="img/are.jpeg" alt="Foto Pribadi 2">
-                    <p class="caption">Are</p>
+                    <p class="caption">My</p>
                 </div>
                 <div class="polaroid">
                     <img src="img/so.jpeg" alt="Foto Pribadi 3">
-                    <p class="caption">So</p>
+                    <p class="caption">Beautiful</p>
                 </div>
                 <div class="polaroid">
                     <img src="img/beautiful.jpeg" alt="Foto Pribadi 4">
-                    <p class="caption">Beautiful</p>
+                    <p class="caption">Girl</p>
                 </div>
             </div>
         </section>
@@ -410,8 +444,8 @@
             <hr style="border: 0; border-top: 1px solid rgba(255,182,193,0.3); margin-bottom: 20px;">
             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">Dari orang yang paling bersyukur memilikimu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Bayu Ramadhan
-                Kurnia</p>
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Thoufan
+                Hidayatullah</p>
 
             <!-- Tombol Tiup Lilin -->
             <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
@@ -452,7 +486,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">5</span>
+                                <span class="candle-digit">0</span>
                             </div>
                             <div class="candle-pick"></div>
                         </div>
@@ -576,7 +610,7 @@
         </div>
 
     </div>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>
