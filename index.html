@@ -5,15 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love, Pricilia Desmarani!</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <title>Happy Birthday My Love, Mat Rosul!</title>
+    <link rel="stylesheet" href="style.css?v=5">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
 </head>
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Westlife - My Love Lyrics.mp3" type="audio/mpeg">
+        <source src="audio/Sahabat Jadi Cinta - Zigas (Lirik).mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
@@ -21,9 +21,9 @@
         <img src="img/2.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="marquee-wrapper">
-                <p class="song-title">My Love</p>
+                <p class="song-title">Sahabat Jadi Cinta</p>
             </div>
-            <p class="artist-name">Westlife</p>
+            <p class="artist-name">Zigas</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -89,10 +89,9 @@
     <div id="pin-screen" style="display: none;">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan + tahun jadian kita yaa.</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + jam jadian kita yaa.</p>
             <p style="margin-top: 0;">(gamungkin lupa dong)</p>
-            <input type="password" id="pin-input" maxlength="6" placeholder="******" inputmode="numeric"
-                pattern="[0-9]*">
+            <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
         </div>
     </div>
 
@@ -119,7 +118,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #ffffff; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Pricilia Desmarani -</p>
+                Mat Rosul -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini adalah hari yang paling spesial karena di hari ini, semesta membawa kamu ke
                 dunia.</p>
@@ -254,7 +253,7 @@
                     <div class="scroll-unroll-inner">
                         <div class="letter-paper-content">
                             <div class="letter-top-ornament">✦ ♡ ✦</div>
-                            <p class="letter-salutation">Dear my favorite person, Pricilia Desmarani ♡</p>
+                            <p class="letter-salutation">Dear my favorite person, Mat Rosul ♡</p>
 
                             <p class="letter-paragraph">
                                 Hai sayang, <em>happy birthday once again</em>. Jujur waktu nulis surat kecil ini, aku
@@ -308,7 +307,7 @@
 
                             <div class="letter-signoff">
                                 <span class="signoff-label">With all my love,</span>
-                                <span class="signoff-name">Thoufan Hidayatullah</span>
+                                <span class="signoff-name">Khotijah Dwi Lestary</span>
                             </div>
                         </div>
                     </div>
@@ -326,43 +325,173 @@
             </div>
         </section>
 
-        <section class="slide photo-panel show-on-scroll">
-            <h2 class="aesthetic-font"
-                style="line-height: 0.8; margin-bottom: -15px; position: relative; top: 15px; color: #ffb6c1;">
-                <span style="font-size: 2em; display: block;">The little things</span>
-                <span
-                    style="font-size: 1.2em; display: block; opacity: 0.9; transform: translateX(40px); color: #ffffff;">i
-                    know about
-                    you</span>
-            </h2>
+        <section class="slide photo-panel lt-section show-on-scroll">
+            <div class="lt-header">
+                <span class="lt-kicker">✦ CURATED FOR YOU ✦</span>
+                <h2 class="aesthetic-font lt-heading">
+                    <span class="lt-heading-main">The little things</span>
+                    <span class="lt-heading-sub">i know about you</span>
+                </h2>
+            </div>
 
-            <div class="solar-system">
-                <div class="orbit-track">
+            <!-- Tab Kategori Interaktif -->
+            <div class="lt-tabs" role="tablist" aria-label="The little things categories">
+                <button type="button" class="lt-tab active" data-index="0">
+                    <span class="lt-tab-icon">🍽️</span>
+                    <span class="lt-tab-label">Food</span>
+                </button>
+                <button type="button" class="lt-tab" data-index="1">
+                    <span class="lt-tab-icon">🍹</span>
+                    <span class="lt-tab-label">Drink</span>
+                </button>
+                <button type="button" class="lt-tab" data-index="2">
+                    <span class="lt-tab-icon">🎵</span>
+                    <span class="lt-tab-label">Song</span>
+                </button>
+                <button type="button" class="lt-tab" data-index="3">
+                    <span class="lt-tab-icon">▶️</span>
+                    <span class="lt-tab-label">YouTube</span>
+                </button>
+                <button type="button" class="lt-tab" data-index="4">
+                    <span class="lt-tab-icon">🤍</span>
+                    <span class="lt-tab-label">Person</span>
+                </button>
+            </div>
 
-                    <div class="planet-card item1" data-caption="Dimsum Mentai">
-                        <img src="img/favorite-food.jpg" alt="Food">
-                        <p class="planet-caption">Your favorite food</p>
+            <!-- Stage Kartu Koleksi Eksklusif (Tidak Berputar Otomatis) -->
+            <div class="lt-stage" id="lt-stage" data-mood="peach">
+                <div class="lt-ambient-aura"></div>
+
+                <div class="lt-deck" id="lt-deck">
+
+                    <!-- 1. Favorite Food -->
+                    <div class="planet-card lt-card" data-theme="peach" data-caption="Mie Ayan">
+                        <div class="lt-card-glare"></div>
+                        <div class="lt-card-top">
+                            <span class="lt-card-index">NO. 01</span>
+                            <span class="lt-card-badge">✦ FAVORITE</span>
+                            <button type="button" class="lt-heart-btn" aria-label="Like card">♡</button>
+                        </div>
+                        <div class="lt-card-media">
+                            <img src="img/favorite-food.jpg" alt="Favorite Food">
+                        </div>
+                        <div class="lt-card-info">
+                            <p class="planet-caption">Your favorite food</p>
+                            <h3 class="lt-card-answer">Mie Ayan</h3>
+                            <span class="lt-card-cta">✦ Lihat Foto</span>
+                        </div>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Stawberry">
-                        <img src="img/favorite-drink.jpg" alt="Drink">
-                        <p class="planet-caption">Your favorite drink</p>
+                    <!-- 2. Favorite Drink -->
+                    <div class="planet-card lt-card" data-theme="berry" data-caption="Es Teh">
+                        <div class="lt-card-glare"></div>
+                        <div class="lt-card-top">
+                            <span class="lt-card-index">NO. 02</span>
+                            <span class="lt-card-badge">✦ FAVORITE</span>
+                            <button type="button" class="lt-heart-btn" aria-label="Like card">♡</button>
+                        </div>
+                        <div class="lt-card-media">
+                            <img src="img/favorite-drink.jpg" alt="Favorite Drink">
+                        </div>
+                        <div class="lt-card-info">
+                            <p class="planet-caption">Your favorite drink</p>
+                            <h3 class="lt-card-answer">Es Teh</h3>
+                            <span class="lt-card-cta">✦ Lihat Foto</span>
+                        </div>
                     </div>
 
-                    <div class="planet-card item3"
-                        data-embed="https://open.spotify.com/embed/track/6PqWdGIYq5xdLaa4zCZfRp?utm_source=generator&si=ed0c3fa0b064431f"
-                        data-caption="Jatuh Suka - TULUS">
-                        <img src="img/favorite-song.jpg" alt="Favorite Song">
-                        <p class="planet-caption">Your favorite song</p>
+                    <!-- 3. Favorite Song (Spotify Embed) -->
+                    <div class="planet-card lt-card" data-theme="spotify"
+                        data-embed="https://open.spotify.com/embed/track/6mXdCcFnPKQznj4CmMRmHC?utm_source=generator&si=324234b2a32b4da0"
+                        data-caption="Mean It - Lauv, LANY">
+                        <div class="lt-card-glare"></div>
+                        <div class="lt-card-top">
+                            <span class="lt-card-index">NO. 03</span>
+                            <span class="lt-card-badge badge-spotify"><i class="badge-dot"></i> SPOTIFY</span>
+                            <button type="button" class="lt-heart-btn" aria-label="Like card">♡</button>
+                        </div>
+                        <div class="lt-card-media">
+                            <img src="img/favorite-song.jpg" alt="Favorite Song">
+                            <div class="lt-media-overlay">
+                                <div class="lt-play-medallion">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                                <div class="lt-eq-bars" aria-hidden="true">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lt-card-info">
+                            <p class="planet-caption">Your favorite song</p>
+                            <h3 class="lt-card-answer">Mean It - LANY</h3>
+                            <span class="lt-card-cta cta-spotify">♫ Putar Lagu</span>
+                        </div>
                     </div>
 
-                    <div class="planet-card item4" data-caption="Thoufan Hidayatullah">
-                        <img src="img/favorite-person.jpeg" alt="Person">
-                        <p class="planet-caption">Your favorite person</p>
+                    <!-- 4. Favorite YouTube (YouTube Embed) -->
+                    <!-- Ganti link data-embed dengan link YouTube favoritnya (bisa link youtube biasa atau embed) dan data-caption dengan judul/channelnya -->
+                    <div class="planet-card lt-card" data-theme="youtube"
+                        data-embed="https://www.youtube.com/embed/Bfq3e6Ik6mc?si=X9d3V2_w8wmoezck"
+                        data-caption="Favorite YouTube">
+                        <div class="lt-card-glare"></div>
+                        <div class="lt-card-top">
+                            <span class="lt-card-index">NO. 04</span>
+                            <span class="lt-card-badge badge-youtube"><i class="badge-dot"></i> YOUTUBE</span>
+                            <button type="button" class="lt-heart-btn" aria-label="Like card">♡</button>
+                        </div>
+                        <div class="lt-card-media">
+                            <img src="img/favorite-yt.jpg" alt="Favorite YouTube">
+                            <div class="lt-media-overlay">
+                                <div class="lt-play-medallion medallion-yt">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lt-card-info">
+                            <p class="planet-caption">Your favorite YT</p>
+                            <h3 class="lt-card-answer">Favorite YouTube</h3>
+                            <span class="lt-card-cta cta-youtube">▶ Putar YouTube</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. Favorite Person -->
+                    <div class="planet-card lt-card" data-theme="lavender" data-caption="Khotijah Dwi Lestary">
+                        <div class="lt-card-glare"></div>
+                        <div class="lt-card-top">
+                            <span class="lt-card-index">NO. 05</span>
+                            <span class="lt-card-badge">✦ FAVORITE</span>
+                            <button type="button" class="lt-heart-btn" aria-label="Like card">♡</button>
+                        </div>
+                        <div class="lt-card-media">
+                            <img src="img/favorite-person.jpeg" alt="Favorite Person">
+                        </div>
+                        <div class="lt-card-info">
+                            <p class="planet-caption">Your favorite person</p>
+                            <h3 class="lt-card-answer">Khotijah Dwi Lestary</h3>
+                            <span class="lt-card-cta">✦ Lihat Foto</span>
+                        </div>
                     </div>
 
                 </div>
             </div>
+
+            <!-- Navigasi Bawah & Indikator -->
+            <div class="lt-controls">
+                <button type="button" class="lt-nav-btn" id="lt-prev-btn" aria-label="Previous card">‹</button>
+                <div class="lt-dots" id="lt-dots">
+                    <button type="button" class="lt-dot active" data-index="0" aria-label="Card 1"></button>
+                    <button type="button" class="lt-dot" data-index="1" aria-label="Card 2"></button>
+                    <button type="button" class="lt-dot" data-index="2" aria-label="Card 3"></button>
+                    <button type="button" class="lt-dot" data-index="3" aria-label="Card 4"></button>
+                    <button type="button" class="lt-dot" data-index="4" aria-label="Card 5"></button>
+                </div>
+                <button type="button" class="lt-nav-btn" id="lt-next-btn" aria-label="Next card">›</button>
+            </div>
+            <p class="lt-hint">✨ Geser atau pilih kartu, lalu ketuk kartu utama untuk membuka ✨</p>
         </section>
 
         <section class="slide photo-panel show-on-scroll">
@@ -381,29 +510,12 @@
                     <img src="img/2.jpeg" alt="Kenangan 2">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
-                <div class="scratch-card">
-                    <img src="img/3.jpeg" alt="Kenangan 3">
-                    <canvas class="scratch-canvas"></canvas>
+                <p id="gallery-hint" class="gallery-hint">✨ Gosok semua fotonya dulu yaa! ✨</p>
+                <div id="gallery-slider" class="gallery-slider">
+                    <div class="gallery-slider-track">
+                        <div id="gallery-slider-thumb" class="gallery-slider-thumb"></div>
+                    </div>
                 </div>
-                <div class="scratch-card">
-                    <img src="img/4.jpeg" alt="Kenangan 4">
-                    <canvas class="scratch-canvas"></canvas>
-                </div>
-                <div class="scratch-card">
-                    <img src="img/5.jpeg" alt="Kenangan 5">
-                    <canvas class="scratch-canvas"></canvas>
-                </div>
-                <div class="scratch-card">
-                    <img src="img/6.jpeg" alt="Kenangan 6">
-                    <canvas class="scratch-canvas"></canvas>
-                </div>
-            </div>
-            <p id="gallery-hint" class="gallery-hint">✨ Gosok semua fotonya dulu yaa! ✨</p>
-            <div id="gallery-slider" class="gallery-slider">
-                <div class="gallery-slider-track">
-                    <div id="gallery-slider-thumb" class="gallery-slider-thumb"></div>
-                </div>
-            </div>
         </section>
 
         <section class="slide photo-panel show-on-scroll">
@@ -418,11 +530,11 @@
                 </div>
                 <div class="polaroid">
                     <img src="img/so.jpeg" alt="Foto Pribadi 3">
-                    <p class="caption">Beautiful</p>
+                    <p class="caption">Handsome</p>
                 </div>
                 <div class="polaroid">
                     <img src="img/beautiful.jpeg" alt="Foto Pribadi 4">
-                    <p class="caption">Girl</p>
+                    <p class="caption">Man</p>
                 </div>
             </div>
         </section>
@@ -486,54 +598,57 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">0</span>
+                                <span class="candle-digit">4</span>
                             </div>
                             <div class="candle-pick"></div>
                         </div>
                     </div>
 
-                    <!-- Kue Ulang Tahun 2 Tingkat Aesthetic (Korean / Coquette Patisserie) -->
-                    <div class="cake">
-                        <!-- Tingkat Atas (Vanilla Cream & Strawberry Glaze) -->
+                    <!-- Kue Ulang Tahun 2 Tingkat Aesthetic (Chocolate Strawberry Patisserie) -->
+                    <div class="cake choco-strawberry-cake">
+                        <!-- Tingkat Atas (Strawberry Cream & Belgian Dark Chocolate Ganache Drip) -->
                         <div class="cake-tier-top">
                             <div class="tier-top-surface"></div>
 
-                            <!-- Hiasan Krim & Stroberi di Puncak Kue -->
+                            <!-- Hiasan Krim Coklat, Wafer Stick & Stroberi Segar di Puncak Kue -->
                             <div class="cake-top-berries">
                                 <span class="berry-cluster left">
-                                    <i class="cream-puff"></i>
-                                    <i class="mini-berry"></i>
+                                    <i class="choco-wafer left"></i>
+                                    <i class="cream-puff choco-puff"></i>
+                                    <i class="mini-berry choco-dipped"></i>
                                 </span>
                                 <span class="berry-cluster right">
-                                    <i class="mini-berry"></i>
+                                    <i class="mini-berry choco-dipped"></i>
                                     <i class="cream-puff"></i>
+                                    <i class="choco-wafer right"></i>
                                 </span>
                             </div>
 
-                            <!-- Lelehan Glaze Stroberi Organik (SVG) -->
-                            <svg class="tier-drips-svg" viewBox="0 0 156 34" preserveAspectRatio="none"
+                            <!-- Lelehan Glaze Coklat Ganache Organik (SVG) -->
+                            <svg class="tier-drips-svg" viewBox="0 0 156 36" preserveAspectRatio="none"
                                 aria-hidden="true">
                                 <defs>
-                                    <linearGradient id="strawberryDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#ffc2d4" />
-                                        <stop offset="55%" stop-color="#ff9ebb" />
-                                        <stop offset="100%" stop-color="#f07ca0" />
+                                    <linearGradient id="chocoGanacheDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#6b3824" />
+                                        <stop offset="52%" stop-color="#472113" />
+                                        <stop offset="100%" stop-color="#2c1208" />
                                     </linearGradient>
                                 </defs>
                                 <path d="M0,0 L156,0 L156,10
-                                         C151,10 149,22 144,22 C139,22 138,11 132,11
-                                         C126,11 124,29 118,29 C112,29 110,10 103,10
-                                         C97,10 95,20 90,20 C85,20 83,11 77,11
-                                         C71,11 69,31 63,31 C57,31 55,11 48,11
-                                         C42,11 40,23 35,23 C30,23 28,10 22,10
-                                         C16,10 14,26 9,26 C4,26 3,11 0,11 Z" fill="url(#strawberryDripGrad)" />
-                                <!-- Titik kilau glaze -->
-                                <ellipse cx="63" cy="25" rx="1.6" ry="3.2" fill="rgba(255,255,255,0.55)" />
-                                <ellipse cx="118" cy="23" rx="1.5" ry="2.8" fill="rgba(255,255,255,0.5)" />
-                                <ellipse cx="9" cy="21" rx="1.3" ry="2.4" fill="rgba(255,255,255,0.45)" />
+                                         C151,10 149,23 144,23 C139,23 138,11 132,11
+                                         C126,11 124,31 118,31 C112,31 110,10 103,10
+                                         C97,10 95,21 90,21 C85,21 83,11 77,11
+                                         C71,11 69,33 63,33 C57,33 55,11 48,11
+                                         C42,11 40,24 35,24 C30,24 28,10 22,10
+                                         C16,10 14,28 9,28 C4,28 3,11 0,11 Z" fill="url(#chocoGanacheDripGrad)" />
+                                <!-- Kilau glossy coklat ganache -->
+                                <ellipse cx="63" cy="26" rx="1.7" ry="3.6" fill="rgba(255, 220, 200, 0.42)" />
+                                <ellipse cx="118" cy="24" rx="1.6" ry="3.2" fill="rgba(255, 220, 200, 0.38)" />
+                                <ellipse cx="9" cy="22" rx="1.4" ry="2.6" fill="rgba(255, 220, 200, 0.35)" />
+                                <ellipse cx="144" cy="18" rx="1.3" ry="2.2" fill="rgba(255, 220, 200, 0.32)" />
                             </svg>
 
-                            <!-- Pita Coquette di Tengah Tingkat Atas -->
+                            <!-- Pita Strawberry Velvet di Tengah Tingkat Atas -->
                             <div class="cake-ribbon-bow" aria-hidden="true">
                                 <span class="bow-loop left"></span>
                                 <span class="bow-loop right"></span>
@@ -542,44 +657,74 @@
                                 <span class="bow-knot"></span>
                             </div>
 
-                            <!-- Untaian Krim Mutiara Pembatas Tingkat -->
+                            <!-- Untaian Krim Coklat & Stroberi Pembatas Tingkat -->
                             <div class="tier-seam-pearls" aria-hidden="true">
                                 <span></span><span></span><span></span><span></span><span></span>
                                 <span></span><span></span><span></span><span></span><span></span><span></span>
                             </div>
                         </div>
 
-                        <!-- Tingkat Bawah (Blush Pink Velvet & Vintage Piping) -->
+                        <!-- Tingkat Bawah (Rich Belgian Chocolate Sponge, Strawberry Glaze Drip & Berry Piping) -->
                         <div class="cake-tier-bottom">
                             <div class="tier-bottom-ledge"></div>
 
-                            <!-- Dekorasi Krim Renda Vintage (SVG) -->
-                            <svg class="tier-garland-svg" viewBox="0 0 224 52" preserveAspectRatio="none"
+                            <!-- Stroberi Segar Mungil di Tepian Tingkat Bawah -->
+                            <div class="tier-ledge-berries" aria-hidden="true">
+                                <i class="mini-berry ledge-berry left"></i>
+                                <i class="mini-berry ledge-berry right"></i>
+                            </div>
+
+                            <!-- Lelehan Glaze Stroberi Pink di Atas Kue Coklat (SVG) -->
+                            <svg class="tier-bottom-drips-svg" viewBox="0 0 224 28" preserveAspectRatio="none"
                                 aria-hidden="true">
-                                <!-- Garis renda krim melengkung -->
-                                <path d="M 8,14 Q 44,38 80,14 Q 112,38 144,14 Q 180,38 216,14" fill="none"
-                                    stroke="rgba(210, 120, 148, 0.35)" stroke-width="4.5" stroke-linecap="round" />
-                                <path d="M 8,12 Q 44,36 80,12 Q 112,36 144,12 Q 180,36 216,12" fill="none"
-                                    stroke="#fff9f6" stroke-width="3.5" stroke-linecap="round" />
-                                <path d="M 8,17 Q 44,42 80,17 Q 112,42 144,17 Q 180,42 216,17" fill="none"
-                                    stroke="rgba(255, 248, 244, 0.75)" stroke-width="1.6" stroke-dasharray="3 3"
-                                    stroke-linecap="round" />
-                                <!-- Mutiara emas di tiap puncak renda -->
-                                <circle cx="80" cy="13" r="3.4" fill="#ffe49e" stroke="#d9a84e" stroke-width="0.8" />
-                                <circle cx="144" cy="13" r="3.4" fill="#ffe49e" stroke="#d9a84e" stroke-width="0.8" />
-                                <circle cx="44" cy="27" r="2.3" fill="#fff5f8" />
-                                <circle cx="112" cy="27" r="2.6" fill="#ffe49e" />
-                                <circle cx="180" cy="27" r="2.3" fill="#fff5f8" />
+                                <defs>
+                                    <linearGradient id="strawberryBottomDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffd1df" />
+                                        <stop offset="55%" stop-color="#ff8da8" />
+                                        <stop offset="100%" stop-color="#e3567b" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,0 L224,0 L224,7
+                                         C218,7 215,18 209,18 C203,18 200,8 193,8
+                                         C186,8 183,24 176,24 C169,24 166,7 158,7
+                                         C150,7 147,17 141,17 C135,17 132,8 124,8
+                                         C117,8 115,26 108,26 C101,26 98,8 90,8
+                                         C83,8 80,19 74,19 C68,19 65,7 57,7
+                                         C50,7 47,23 40,23 C33,23 30,8 23,8
+                                         C16,8 13,18 7,18 C3,18 2,8 0,8 Z" fill="url(#strawberryBottomDripGrad)" />
+                                <ellipse cx="108" cy="20" rx="1.6" ry="3" fill="rgba(255,255,255,0.55)" />
+                                <ellipse cx="176" cy="18" rx="1.5" ry="2.6" fill="rgba(255,255,255,0.5)" />
+                                <ellipse cx="40" cy="17" rx="1.5" ry="2.6" fill="rgba(255,255,255,0.5)" />
                             </svg>
 
-                            <!-- Krim Mutiara Dasar Kue -->
+                            <!-- Dekorasi Krim Stroberi Renda Vintage & Choco Chips (SVG) -->
+                            <svg class="tier-garland-svg" viewBox="0 0 224 52" preserveAspectRatio="none"
+                                aria-hidden="true">
+                                <!-- Bayangan lembut di atas coklat -->
+                                <path d="M 8,16 Q 44,40 80,16 Q 112,40 144,16 Q 180,40 216,16" fill="none"
+                                    stroke="rgba(30, 10, 5, 0.45)" stroke-width="5" stroke-linecap="round" />
+                                <!-- Garis renda krim stroberi pastel -->
+                                <path d="M 8,14 Q 44,38 80,14 Q 112,38 144,14 Q 180,38 216,14" fill="none"
+                                    stroke="#ffd6e2" stroke-width="3.6" stroke-linecap="round" />
+                                <path d="M 8,19 Q 44,43 80,19 Q 112,43 144,19 Q 180,43 216,19" fill="none"
+                                    stroke="rgba(255, 240, 245, 0.82)" stroke-width="1.6" stroke-dasharray="3 3"
+                                    stroke-linecap="round" />
+                                <!-- Hiasan stroberi ruby & choco-gold pearl di tiap puncak renda -->
+                                <circle cx="80" cy="14" r="3.8" fill="#ff4d73" stroke="#fff0f4" stroke-width="0.9" />
+                                <circle cx="144" cy="14" r="3.8" fill="#ff4d73" stroke="#fff0f4" stroke-width="0.9" />
+                                <circle cx="44" cy="29" r="2.6" fill="#ffe49e" />
+                                <circle cx="112" cy="29" r="3" fill="#ff5e82" stroke="#ffe3ec" stroke-width="0.7" />
+                                <circle cx="180" cy="29" r="2.6" fill="#ffe49e" />
+                            </svg>
+
+                            <!-- Krim Mutiara Coklat & Stroberi Dasar Kue -->
                             <div class="tier-base-pearls" aria-hidden="true">
                                 <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                                 <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                             </div>
                         </div>
 
-                        <!-- Piring Penyangga Kue Porselen (Pedestal Stand) -->
+                        <!-- Piring Penyangga Kue Porselen Ivory & Gold -->
                         <div class="cake-stand" aria-hidden="true">
                             <div class="stand-plate"></div>
                             <div class="stand-pillar"></div>
@@ -598,19 +743,20 @@
             </div>
         </div>
 
-        <div id="image-modal" onclick="tutupModal()">
+        <div id="image-modal" onclick="tutupModal(event)">
+            <button type="button" class="modal-close-btn" onclick="tutupModal()">✕ Tutup</button>
             <img id="modal-img" src="" alt="Foto Diperbesar">
 
-            <!-- [BARU] Tempat untuk memunculkan pemutar musik Spotify/YouTube -->
-            <iframe id="modal-iframe" src="" frameborder="0"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"></iframe>
+            <!-- Tempat untuk memunculkan pemutar musik Spotify / video YouTube -->
+            <iframe id="modal-iframe" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                allowfullscreen loading="lazy"></iframe>
 
             <p id="modal-caption" class="aesthetic-font"></p>
         </div>
 
     </div>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 
 </html>

@@ -456,112 +456,595 @@ body {
 }
 
 /* =========================================
-   KAROUSEL 3D (Slide 3 - Tentangmu)
+   THE LITTLE THINGS - EXCLUSIVE INTERACTIVE DECK
 ========================================= */
-.solar-system {
+.lt-section {
     position: relative;
-    width: 100%;
-    height: 550px;
-    /* Ditinggikan agar muat kartu yang membesar */
+    padding: 36px 20px 44px;
+    max-width: 720px;
+    overflow: visible;
+}
+
+.lt-header {
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 5;
+}
+
+.lt-kicker {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    color: #ffe49e;
+    text-shadow: 0 0 14px rgba(255, 228, 158, 0.55);
+    background: rgba(255, 228, 158, 0.08);
+    border: 1px solid rgba(255, 228, 158, 0.25);
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.lt-heading {
+    line-height: 0.85;
+    margin: 0;
+}
+
+.lt-heading-main {
+    font-size: 1.85em;
+    display: block;
+    color: #ffb6c1;
+    text-shadow: 0 4px 20px rgba(255, 182, 193, 0.45);
+}
+
+.lt-heading-sub {
+    font-size: 1.15em;
+    display: block;
+    color: #ffffff;
+    opacity: 0.92;
+    transform: translateX(32px);
+    margin-top: 2px;
+}
+
+/* Category Pill Switcher */
+.lt-tabs {
     display: flex;
     justify-content: center;
     align-items: center;
-    perspective: 1500px;
-    /* Diperbesar agar efek 3D tetap proporsional */
-    overflow: visible;
-    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 6;
 }
 
-/* Lintasan Orbit yang Berputar */
-.orbit-track {
+.lt-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.72);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lt-tab:hover {
+    background: rgba(255, 182, 193, 0.14);
+    border-color: rgba(255, 182, 193, 0.4);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.lt-tab.active {
+    background: linear-gradient(135deg, rgba(255, 182, 193, 0.28), rgba(255, 126, 179, 0.22));
+    border-color: rgba(255, 214, 224, 0.75);
+    color: #ffffff;
+    box-shadow:
+        0 6px 20px rgba(255, 141, 168, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.lt-tab-icon {
+    font-size: 0.92rem;
+    line-height: 1;
+}
+
+/* Stage & Dynamic Mood Aura */
+.lt-stage {
+    position: relative;
+    width: 100%;
+    height: 455px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1400px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.lt-ambient-aura {
     position: absolute;
-    width: 220px;
-    /* Lebar foto DIPERBESAR (sebelumnya 180px) */
-    height: 330px;
-    /* Tinggi foto DIPERBESAR (sebelumnya 270px) */
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    filter: blur(55px);
+    opacity: 0.52;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.55) 0%, rgba(165, 94, 234, 0.22) 55%, transparent 75%);
+    transition: background 0.7s ease, transform 0.7s ease;
+}
+
+.lt-stage[data-mood="peach"] .lt-ambient-aura {
+    background: radial-gradient(circle, rgba(255, 198, 165, 0.55) 0%, rgba(255, 141, 168, 0.24) 55%, transparent 75%);
+}
+
+.lt-stage[data-mood="berry"] .lt-ambient-aura {
+    background: radial-gradient(circle, rgba(255, 130, 172, 0.58) 0%, rgba(214, 60, 110, 0.24) 55%, transparent 75%);
+}
+
+.lt-stage[data-mood="spotify"] .lt-ambient-aura {
+    background: radial-gradient(circle, rgba(95, 235, 160, 0.42) 0%, rgba(255, 160, 195, 0.25) 55%, transparent 75%);
+}
+
+.lt-stage[data-mood="youtube"] .lt-ambient-aura {
+    background: radial-gradient(circle, rgba(255, 75, 115, 0.55) 0%, rgba(255, 182, 193, 0.24) 55%, transparent 75%);
+}
+
+.lt-stage[data-mood="lavender"] .lt-ambient-aura {
+    background: radial-gradient(circle, rgba(214, 170, 255, 0.55) 0%, rgba(255, 182, 193, 0.28) 55%, transparent 75%);
+}
+
+.lt-deck {
+    position: relative;
+    width: 252px;
+    height: 425px;
     transform-style: preserve-3d;
-    animation: spin-orbit 25s linear infinite;
-    z-index: 1;
+    z-index: 2;
 }
 
-.orbit-track:hover {
-    animation-play-state: paused;
-}
-
-@keyframes spin-orbit {
-    0% {
-        transform: rotateY(0deg);
-    }
-
-    100% {
-        transform: rotateY(-360deg);
-    }
-}
-
-/* Desain Bingkai Foto (Planet) */
-.planet-card {
+/* Luxury Collector Card */
+.lt-card {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 15px;
-    padding: 15px;
+    padding: 14px 14px 16px;
+    border-radius: 24px;
+    background: linear-gradient(155deg, rgba(44, 24, 72, 0.92) 0%, rgba(18, 10, 38, 0.96) 55%, rgba(32, 15, 54, 0.94) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    overflow: hidden;
+    transform-origin: center bottom;
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+    will-change: transform, opacity;
+}
+
+/* Subtle inner gold-rose hairline frame */
+.lt-card::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 19px;
+    border: 1px solid rgba(255, 215, 226, 0.12);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.lt-card.is-active {
+    border-color: rgba(255, 196, 212, 0.68);
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.72),
+        0 0 32px rgba(255, 165, 192, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.lt-card.is-active[data-theme="youtube"] {
+    border-color: rgba(255, 120, 148, 0.78);
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.72),
+        0 0 36px rgba(255, 78, 118, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.lt-card.is-active[data-theme="spotify"] {
+    border-color: rgba(130, 240, 180, 0.65);
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.72),
+        0 0 34px rgba(100, 235, 165, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Interactive Holographic Sheen */
+.lt-card-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 30%),
+        rgba(255, 240, 246, 0.22) 0%,
+        rgba(255, 182, 193, 0.08) 32%,
+        transparent 65%
+    );
+    opacity: 0;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.35s ease;
+}
+
+.lt-card.is-active:hover .lt-card-glare,
+.lt-card.is-tilting .lt-card-glare {
+    opacity: 1;
+}
+
+/* Top Meta Row */
+.lt-card-top {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-    transition: border-color 0.3s, box-shadow 0.3s;
-    cursor: pointer;
-}
-
-.planet-card:hover {
-    border-color: #ffb6c1;
-    box-shadow: 0 0 25px #ffb6c1;
-}
-
-.planet-card img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 10px;
+    gap: 6px;
     margin-bottom: 10px;
-    border: 2px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    z-index: 5;
+}
+
+.lt-card-index {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: rgba(255, 228, 158, 0.88);
+}
+
+.lt-card-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 50px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: #ffdbe6;
+    background: rgba(255, 182, 193, 0.14);
+    border: 1px solid rgba(255, 182, 193, 0.28);
+}
+
+.lt-card-badge .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    background: currentColor;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.lt-card-badge.badge-spotify {
+    color: #7ef5b5;
+    background: rgba(46, 213, 115, 0.14);
+    border-color: rgba(126, 245, 181, 0.35);
+}
+
+.lt-card-badge.badge-youtube {
+    color: #ff8fa8;
+    background: rgba(255, 56, 96, 0.18);
+    border-color: rgba(255, 115, 145, 0.42);
+}
+
+/* Interactive Heart Like Button */
+.lt-heart-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffd6e0;
+    font-size: 0.9rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lt-heart-btn:hover {
+    transform: scale(1.14);
+    background: rgba(255, 182, 193, 0.2);
+    border-color: #ffb6c1;
+}
+
+.lt-heart-btn.is-liked {
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff6b95, #ff477e);
+    border-color: rgba(255, 210, 224, 0.8);
+    box-shadow: 0 0 14px rgba(255, 75, 125, 0.65);
+    transform: scale(1.1);
+}
+
+.lt-floating-heart {
+    position: absolute;
+    font-size: 13px;
+    pointer-events: none;
+    z-index: 20;
+    animation: ltHeartFloatUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ltHeartFloatUp {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--hx, 0px), -48px) scale(1.25) rotate(var(--hr, 0deg));
+    }
+}
+
+/* Card Artwork Media Frame */
+.lt-card-media {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+    z-index: 2;
+}
+
+.lt-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lt-card.is-active:hover .lt-card-media img {
+    transform: scale(1.05);
+}
+
+/* Media Play Overlay (Spotify & YouTube cards) */
+.lt-media-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 5, 24, 0.08) 0%, rgba(10, 5, 24, 0.48) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.lt-play-medallion {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 182, 193, 0.4);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.lt-play-medallion.medallion-yt {
+    background: linear-gradient(135deg, rgba(255, 58, 100, 0.88), rgba(220, 28, 72, 0.88));
+    border-color: rgba(255, 220, 228, 0.8);
+    box-shadow: 0 8px 25px rgba(220, 28, 72, 0.55), 0 0 24px rgba(255, 90, 125, 0.5);
+}
+
+.lt-card.is-active:hover .lt-play-medallion {
+    transform: scale(1.12);
+}
+
+/* Animated Mini Equalizer Bars */
+.lt-eq-bars {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 15px;
+}
+
+.lt-eq-bars span {
+    width: 3px;
+    border-radius: 2px;
+    background: #7ef5b5;
+    box-shadow: 0 0 8px rgba(126, 245, 181, 0.6);
+    animation: ltEqBounce 0.9s ease-in-out infinite alternate;
+}
+
+.lt-eq-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.lt-eq-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+.lt-eq-bars span:nth-child(3) { height: 9px; animation-delay: 0.38s; }
+.lt-eq-bars span:nth-child(4) { height: 12px; animation-delay: 0.15s; }
+
+@keyframes ltEqBounce {
+    0% { transform: scaleY(0.45); }
+    100% { transform: scaleY(1.08); }
+}
+
+/* Card Bottom Editorial Info */
+.lt-card-info {
+    margin-top: 12px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
 }
 
 .planet-caption {
-    font-size: 0.85rem;
-    font-weight: 500;
-    font-style: italic;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 210, 224, 0.75);
+    margin: 0 0 3px;
+}
+
+.lt-card-answer {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    font-weight: 600;
     color: #ffffff;
-    line-height: 1.2;
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    line-height: 1.12;
+    margin: 0 0 10px;
+    text-shadow: 0 2px 12px rgba(255, 182, 193, 0.4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Jarak Orbit untuk 4 kartu agar saling berdekatan namun tetap nyaman dilihat */
-.item1 {
-    transform: rotateY(0deg) translateZ(170px);
+.lt-card-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 14px;
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #fff5f8;
+    background: rgba(255, 182, 193, 0.14);
+    border: 1px solid rgba(255, 182, 193, 0.34);
+    transition: all 0.3s ease;
 }
 
-.item2 {
-    transform: rotateY(90deg) translateZ(170px);
+.lt-card-cta.cta-spotify {
+    color: #d9ffea;
+    background: rgba(46, 213, 115, 0.16);
+    border-color: rgba(126, 245, 181, 0.4);
 }
 
-.item3 {
-    transform: rotateY(180deg) translateZ(170px);
+.lt-card-cta.cta-youtube {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(255, 65, 108, 0.34), rgba(255, 75, 43, 0.25));
+    border-color: rgba(255, 120, 148, 0.55);
 }
 
-.item4 {
-    transform: rotateY(270deg) translateZ(170px);
+.lt-card.is-active:hover .lt-card-cta {
+    background: rgba(255, 182, 193, 0.28);
+    border-color: #ffb6c1;
+    transform: translateY(-1px);
+}
+
+.lt-card.is-active:hover .lt-card-cta.cta-youtube {
+    background: linear-gradient(135deg, rgba(255, 65, 108, 0.58), rgba(220, 32, 75, 0.48));
+    border-color: #ff9eb5;
+}
+
+.lt-card.is-active:hover .lt-card-cta.cta-spotify {
+    background: rgba(46, 213, 115, 0.28);
+    border-color: #7ef5b5;
+}
+
+/* Bottom Deck Navigation & Dots */
+.lt-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 6;
+}
+
+.lt-nav-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 1.45rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.lt-nav-btn:hover {
+    background: rgba(255, 182, 193, 0.24);
+    border-color: #ffb6c1;
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(255, 182, 193, 0.35);
+}
+
+.lt-nav-btn:active {
+    transform: scale(0.95);
+}
+
+.lt-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lt-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50px;
+    border: none;
+    background: rgba(255, 255, 255, 0.26);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lt-dot.active {
+    width: 26px;
+    background: linear-gradient(90deg, #ffb6c1, #ffe49e);
+    box-shadow: 0 0 12px rgba(255, 182, 193, 0.65);
+}
+
+.lt-hint {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    color: rgba(255, 210, 224, 0.72);
+    letter-spacing: 0.3px;
 }
 
 /* =========================================
-   DESAIN LAYAR FOTO MEMBESAR (LIGHTBOX)
+   DESAIN LAYAR FOTO & PEMUTAR EMBED (LIGHTBOX)
 ========================================= */
 #image-modal {
     position: fixed;
@@ -569,15 +1052,15 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    background: rgba(5, 2, 18, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     z-index: 9999;
     display: flex;
     flex-direction: column;
-    /* Mengubah susunan jadi atas-bawah */
     justify-content: center;
     align-items: center;
+    padding: 20px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s ease;
@@ -588,37 +1071,67 @@ body {
     pointer-events: auto;
 }
 
+.modal-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 182, 193, 0.38);
+    background: rgba(25, 12, 45, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.modal-close-btn:hover {
+    background: rgba(255, 182, 193, 0.25);
+    border-color: #ffb6c1;
+    transform: scale(1.05);
+}
+
 #modal-img {
     max-width: 90vw;
-    max-height: 75vh;
-    border-radius: 15px;
-    box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
-    transform: scale(0.7);
+    max-height: 74vh;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 16px 55px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 182, 193, 0.38);
+    transform: scale(0.75);
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Desain dasar iframe (akan diubah rasionya via JS) */
+/* Desain dasar iframe (Spotify / YouTube / Facebook) */
 #modal-iframe {
     display: none;
-    border-radius: 15px;
-    box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
-    transform: scale(0.7);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 182, 193, 0.35);
+    background: #0b0616;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 141, 168, 0.35);
+    transform: scale(0.75);
     transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Rasio khusus untuk Spotify (Kotak) */
+/* Rasio khusus untuk Spotify */
 #modal-iframe.iframe-spotify {
     width: 90vw;
-    max-width: 350px;
+    max-width: 380px;
     height: 152px;
 }
 
 /* Rasio khusus untuk YouTube (16:9 Landscape) */
 #modal-iframe.iframe-youtube {
-    width: 90vw;
-    max-width: 650px;
+    width: 92vw;
+    max-width: 680px;
     aspect-ratio: 16 / 9;
-    height: auto; /* Tinggi otomatis menyesuaikan aspect ratio */
+    height: auto;
 }
 
 /* Rasio khusus untuk Facebook (9:16 Portrait untuk Reels) */
@@ -634,14 +1147,14 @@ body {
 
 /* Desain teks caption di layar membesar */
 #modal-caption {
-    margin-top: 20px;
-    font-size: 1.5rem;
-    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
-    transform: translateY(20px);
+    margin-top: 18px;
+    font-size: 1.8rem;
+    text-align: center;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+    transform: translateY(18px);
     opacity: 0;
     transition: transform 0.5s ease, opacity 0.5s ease;
-    transition-delay: 0.2s;
-    /* Teks muncul sedikit belakangan agar dramatis */
+    transition-delay: 0.15s;
 }
 
 #image-modal.show-modal #modal-img {
@@ -884,46 +1397,6 @@ body {
 }
 
 /* =========================================
-   DESAIN LAYAR FOTO MEMBESAR (LIGHTBOX)
-========================================= */
-#image-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    z-index: 9999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-}
-
-#image-modal.show-modal {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-#modal-img {
-    max-width: 90vw;
-    max-height: 90vh;
-    object-fit: cover;
-    border-radius: 15px;
-    box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
-    transform: scale(0.7);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-#image-modal.show-modal #modal-img {
-    transform: scale(1);
-}
-
-/* =========================================
    ANIMASI MUNCUL SAAT DI-SCROLL
 ========================================= */
 .show-on-scroll {
@@ -1054,37 +1527,61 @@ body {
 @media (max-width: 600px) {
 
     /* =========================================
-       PENYESUAIAN MOBILE UNTUK KAROUSEL 3D
+       PENYESUAIAN MOBILE UNTUK THE LITTLE THINGS DECK
     ========================================= */
-    .solar-system {
-        height: 450px;
+    .lt-section {
+        padding: 25px 10px 35px;
     }
 
-    .orbit-track {
-        width: 180px;
-        /* Ukuran HP juga ikut diperbesar */
-        height: 270px;
+    .lt-heading-main {
+        font-size: 2.15em;
     }
 
-    .planet-caption {
-        font-size: 0.95rem;
+    .lt-heading-sub {
+        font-size: 1.3em;
+        transform: translateX(22px);
     }
 
-    /* Menyesuaikan jarak orbit di HP untuk 4 kartu */
-    .item1 {
-        transform: rotateY(0deg) translateZ(140px);
+    .lt-tabs {
+        gap: 6px;
+        margin-bottom: 22px;
     }
 
-    .item2 {
-        transform: rotateY(90deg) translateZ(140px);
+    .lt-tab {
+        padding: 6px 11px;
+        font-size: 0.74rem;
+        gap: 4px;
     }
 
-    .item3 {
-        transform: rotateY(180deg) translateZ(140px);
+    .lt-stage {
+        height: 405px;
     }
 
-    .item4 {
-        transform: rotateY(270deg) translateZ(140px);
+    .lt-deck {
+        width: 214px;
+        height: 382px;
+    }
+
+    .lt-card {
+        padding: 12px 12px 14px;
+        border-radius: 20px;
+    }
+
+    .lt-card-answer {
+        font-size: 1.45rem;
+        margin-bottom: 8px;
+    }
+
+    .lt-card-cta {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+    }
+
+    .modal-close-btn {
+        top: 16px;
+        right: 16px;
+        padding: 7px 15px;
+        font-size: 0.78rem;
     }
 
     #main-content {
@@ -1743,20 +2240,20 @@ body {
     z-index: 1;
     background: linear-gradient(
         180deg,
-        #fffbfd 0%,
-        #ffe3ed 28%,
-        #ffb8cf 62%,
-        #f28db0 88%,
-        #e07298 100%
+        #fff7f9 0%,
+        #ffd6e3 28%,
+        #ff8fab 58%,
+        #d94b72 82%,
+        #6e3422 100%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     paint-order: stroke fill;
-    -webkit-text-stroke: 3.5px #fff6f9;
+    -webkit-text-stroke: 3.5px #fff3f6;
     filter:
-        drop-shadow(0 2px 0 #d9829f)
-        drop-shadow(0 4px 6px rgba(90, 25, 50, 0.35));
+        drop-shadow(0 2px 0 #8c3b4d)
+        drop-shadow(0 4px 7px rgba(55, 18, 12, 0.45));
 }
 
 .number-candle {
@@ -1881,7 +2378,7 @@ body {
 }
 
 /* =========================================
-   BADAN KUE 2 TINGKAT & STAND PORSELEN
+   BADAN KUE 2 TINGKAT (CHOCOLATE STRAWBERRY PATISSERIE) & STAND PORSELEN
 ========================================= */
 .cake {
     position: relative;
@@ -1891,27 +2388,27 @@ body {
     z-index: 2;
 }
 
-/* --- TINGKAT ATAS --- */
+/* --- TINGKAT ATAS (Strawberry Whipped Cream & Belgian Dark Chocolate Ganache) --- */
 .cake-tier-top {
     position: relative;
     width: 156px;
-    height: 60px;
+    height: 62px;
     background: linear-gradient(
         90deg,
-        #ecd4dc 0%,
-        #fffaf7 24%,
-        #fff6f2 58%,
-        #f4dfe6 84%,
-        #dfc1cc 100%
+        #d490a5 0%,
+        #ffe4ec 24%,
+        #ffd4e2 56%,
+        #f0b2c5 84%,
+        #c27d93 100%
     );
     border-radius: 12px 12px 16px 16px / 7px 7px 10px 10px;
     box-shadow:
-        inset 0 -5px 10px rgba(190, 120, 145, 0.18),
-        0 6px 14px rgba(55, 15, 35, 0.25);
+        inset 0 -5px 10px rgba(135, 55, 78, 0.25),
+        0 6px 14px rgba(25, 8, 5, 0.42);
     z-index: 4;
 }
 
-/* Permukaan elips glaze atas */
+/* Permukaan elips glaze coklat ganache atas */
 .tier-top-surface {
     position: absolute;
     top: -9px;
@@ -1919,31 +2416,33 @@ body {
     width: 100%;
     height: 19px;
     border-radius: 50%;
-    background: radial-gradient(ellipse at 42% 38%, #ffe9f0 0%, #ffc2d4 58%, #f39ab6 100%);
-    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7);
+    background: radial-gradient(ellipse at 40% 35%, #7c4631 0%, #522919 58%, #34160b 100%);
+    box-shadow:
+        inset 0 2px 4px rgba(255, 215, 190, 0.35),
+        0 1px 2px rgba(25, 8, 4, 0.4);
     z-index: 2;
 }
 
-/* Lelehan glaze stroberi */
+/* Lelehan glaze coklat ganache */
 .tier-drips-svg {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 32px;
+    height: 34px;
     z-index: 3;
-    filter: drop-shadow(0 2px 2px rgba(175, 85, 115, 0.22));
+    filter: drop-shadow(0 2px 3px rgba(45, 15, 8, 0.32));
 }
 
-/* Krim & stroberi mungil di puncak kue */
+/* Krim coklat, wafer stick & stroberi celup coklat di puncak kue */
 .cake-top-berries {
     position: absolute;
-    top: -13px;
-    left: 10px;
-    right: 10px;
+    top: -15px;
+    left: 8px;
+    right: 8px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-end;
     z-index: 5;
     pointer-events: none;
 }
@@ -1952,6 +2451,31 @@ body {
     display: flex;
     align-items: flex-end;
     gap: 2px;
+    position: relative;
+}
+
+/* Wafer roll / Pocky coklat stroberi mungil */
+.choco-wafer {
+    display: block;
+    width: 4.5px;
+    height: 20px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(
+        -32deg,
+        #5c2f1d 0px,
+        #5c2f1d 3px,
+        #a86c4d 3px,
+        #a86c4d 5.5px
+    );
+    box-shadow: 0 2px 3px rgba(30, 10, 5, 0.38);
+}
+
+.choco-wafer.left {
+    transform: rotate(-22deg) translateY(2px);
+}
+
+.choco-wafer.right {
+    transform: rotate(22deg) translateY(2px);
 }
 
 .cream-puff {
@@ -1959,40 +2483,61 @@ body {
     width: 13px;
     height: 11px;
     border-radius: 50% 50% 42% 42%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff1f5 65%, #e8cad4 100%);
-    box-shadow: 0 2px 3px rgba(120, 50, 75, 0.2);
+    background: radial-gradient(circle at 35% 30%, #fff7f9 0%, #ffdbe6 62%, #d99eb0 100%);
+    box-shadow: 0 2px 3px rgba(65, 22, 15, 0.28);
+}
+
+.cream-puff.choco-puff {
+    background: radial-gradient(circle at 35% 30%, #a86b51 0%, #6b3b27 65%, #422013 100%);
 }
 
 .mini-berry {
     position: relative;
     display: block;
-    width: 13px;
-    height: 14px;
-    background: radial-gradient(circle at 35% 35%, #ff8da6 0%, #e83a62 58%, #b51d42 100%);
-    border-radius: 46% 46% 52% 52% / 38% 38% 62% 62%;
-    box-shadow: 0 2px 4px rgba(110, 20, 45, 0.3);
+    width: 14px;
+    height: 15px;
+    background:
+        radial-gradient(circle at 32% 42%, rgba(255, 232, 175, 0.85) 0.7px, transparent 1px),
+        radial-gradient(circle at 66% 48%, rgba(255, 232, 175, 0.85) 0.7px, transparent 1px),
+        radial-gradient(circle at 48% 68%, rgba(255, 232, 175, 0.85) 0.7px, transparent 1px),
+        radial-gradient(circle at 35% 32%, #ff7b97 0%, #e62953 56%, #a81435 100%);
+    border-radius: 46% 46% 54% 54% / 38% 38% 62% 62%;
+    box-shadow: 0 2px 4px rgba(50, 12, 18, 0.4);
 }
 
-/* Daun kecil di atas stroberi */
+/* Ujung bawah stroberi dicelup dark chocolate */
+.mini-berry.choco-dipped::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 1px;
+    right: 1px;
+    height: 6px;
+    background: linear-gradient(180deg, #542919 0%, #2e1309 100%);
+    border-radius: 25% 25% 54% 54% / 20% 20% 65% 65%;
+}
+
+/* Daun hijau segar di atas stroberi */
 .mini-berry::before {
     content: '';
     position: absolute;
     top: -3px;
     left: 50%;
     transform: translateX(-50%);
-    width: 9px;
-    height: 4px;
-    background: #6abf7b;
-    border-radius: 50% 50% 10% 10%;
+    width: 10px;
+    height: 4.5px;
+    background: linear-gradient(90deg, #4da65e, #76d487, #4da65e);
+    border-radius: 50% 50% 12% 12%;
+    z-index: 2;
 }
 
-/* Pita Coquette di tengah tingkat atas */
+/* Pita Strawberry Velvet & Cocoa di tengah tingkat atas */
 .cake-ribbon-bow {
     position: absolute;
-    bottom: 11px;
+    bottom: 10px;
     left: 50%;
     transform: translateX(-50%);
-    width: 34px;
+    width: 36px;
     height: 22px;
     z-index: 5;
 }
@@ -2002,9 +2547,9 @@ body {
     top: 2px;
     width: 14px;
     height: 10px;
-    background: linear-gradient(135deg, #ffb6c9, #eb6b92);
+    background: linear-gradient(135deg, #ff7094, #c7244e);
     border-radius: 50% 50% 45% 45%;
-    box-shadow: 0 2px 4px rgba(140, 45, 75, 0.28);
+    box-shadow: 0 2px 4px rgba(80, 18, 32, 0.35);
 }
 
 .bow-loop.left {
@@ -2022,7 +2567,7 @@ body {
     top: 9px;
     width: 4px;
     height: 13px;
-    background: linear-gradient(180deg, #eb6b92, #ffb6c9);
+    background: linear-gradient(180deg, #b81d45, #ff7a9c);
     border-radius: 2px;
 }
 
@@ -2041,14 +2586,14 @@ body {
     top: 4px;
     left: 50%;
     transform: translateX(-50%);
-    width: 7px;
-    height: 7px;
+    width: 7.5px;
+    height: 7.5px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ffe5ed, #e8658e);
-    box-shadow: 0 1px 3px rgba(100, 25, 50, 0.35);
+    background: radial-gradient(circle at 35% 35%, #ffe6a3, #c98838);
+    box-shadow: 0 1px 3px rgba(65, 20, 12, 0.45);
 }
 
-/* Untaian mutiara krim di pertemuan 2 tingkat */
+/* Untaian mutiara krim selang-seling Coklat Truffle & Stroberi di pertemuan 2 tingkat */
 .tier-seam-pearls {
     position: absolute;
     bottom: -5px;
@@ -2064,32 +2609,38 @@ body {
     width: 13px;
     height: 10px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff2f6 62%, #dfb9c6 100%);
-    box-shadow: 0 2px 3px rgba(110, 45, 68, 0.22);
+    background: radial-gradient(circle at 35% 30%, #9c6248 0%, #5e3220 65%, #381a0e 100%);
+    box-shadow: 0 2px 3px rgba(40, 14, 8, 0.38);
 }
 
-/* --- TINGKAT BAWAH --- */
+.tier-seam-pearls span:nth-child(even) {
+    background: radial-gradient(circle at 35% 30%, #fff7f9 0%, #ffc2d4 62%, #d9829c 100%);
+}
+
+/* --- TINGKAT BAWAH (Rich Belgian Milk Chocolate & Strawberry Glaze) --- */
 .cake-tier-bottom {
     position: relative;
     width: 224px;
-    height: 70px;
+    height: 72px;
     margin-top: -6px;
     background: linear-gradient(
         90deg,
-        #dba4b7 0%,
-        #ffe3ec 25%,
-        #ffd4e2 58%,
-        #f2bacb 84%,
-        #cb8da2 100%
+        #452316 0%,
+        #824d38 24%,
+        #703f2b 56%,
+        #593020 84%,
+        #381a0f 100%
     );
     border-radius: 14px 14px 16px 16px / 9px 9px 10px 10px;
+    border-left: 1px solid rgba(255, 195, 175, 0.14);
+    border-right: 1px solid rgba(255, 195, 175, 0.1);
     box-shadow:
-        inset 0 -6px 12px rgba(155, 75, 102, 0.22),
-        0 8px 18px rgba(0, 0, 0, 0.38);
+        inset 0 -6px 14px rgba(24, 9, 4, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.52);
     z-index: 3;
 }
 
-/* Permukaan elips tingkat bawah tempat tingkat atas berpijak */
+/* Permukaan elips glaze stroberi tingkat bawah tempat tingkat atas berpijak */
 .tier-bottom-ledge {
     position: absolute;
     top: -10px;
@@ -2097,22 +2648,53 @@ body {
     width: 100%;
     height: 22px;
     border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 45%, #ffdbe7 0%, #f7b8cc 68%, #e49bb2 100%);
-    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.55);
+    background: radial-gradient(ellipse at 50% 42%, #ffe0ea 0%, #ff9cb6 62%, #e06386 100%);
+    box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.65);
     z-index: 1;
 }
 
-/* Renda krim vintage di tingkat bawah */
+/* Lelehan glaze stroberi di atas badan coklat tingkat bawah */
+.tier-bottom-drips-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 27px;
+    z-index: 2;
+    filter: drop-shadow(0 2px 2px rgba(35, 12, 6, 0.35));
+}
+
+/* Stroberi segar di sisi kiri & kanan tepian tingkat bawah */
+.tier-ledge-berries {
+    position: absolute;
+    top: -13px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.ledge-berry.left {
+    transform: rotate(-14deg) scale(0.92);
+}
+
+.ledge-berry.right {
+    transform: rotate(14deg) scale(0.92);
+}
+
+/* Renda krim stroberi vintage di tingkat bawah */
 .tier-garland-svg {
     position: absolute;
-    top: 12px;
+    top: 15px;
     left: 0;
     width: 100%;
     height: 46px;
     z-index: 3;
 }
 
-/* Untaian mutiara krim dasar kue */
+/* Untaian mutiara krim selang-seling Stroberi & Coklat dasar kue */
 .tier-base-pearls {
     position: absolute;
     bottom: -4px;
@@ -2128,11 +2710,15 @@ body {
     width: 14px;
     height: 10px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #fff0f5 60%, #dbb2c0 100%);
-    box-shadow: 0 2px 3px rgba(90, 30, 52, 0.25);
+    background: radial-gradient(circle at 35% 30%, #fff7f9 0%, #ffc4d6 60%, #d47f98 100%);
+    box-shadow: 0 2px 3px rgba(35, 12, 8, 0.38);
 }
 
-/* --- PIRING PENYANGGA KUE PORSELEN (CAKE STAND) --- */
+.tier-base-pearls span:nth-child(even) {
+    background: radial-gradient(circle at 35% 30%, #a3684e 0%, #633623 62%, #3b1c10 100%);
+}
+
+/* --- PIRING PENYANGGA KUE PORSELEN IVORY & ROSE-GOLD (CAKE STAND) --- */
 .cake-stand {
     position: relative;
     display: flex;
@@ -2143,44 +2729,44 @@ body {
 }
 
 .stand-plate {
-    width: 262px;
+    width: 264px;
     height: 20px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #ffffff 0%, #f9edf1 55%, #d6bcc6 100%);
-    border: 1.5px solid rgba(240, 205, 165, 0.75);
+    background: linear-gradient(180deg, #fffcf9 0%, #f7e6de 55%, #cfb2a6 100%);
+    border: 1.5px solid rgba(242, 204, 158, 0.82);
     box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.48),
-        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+        0 6px 18px rgba(0, 0, 0, 0.52),
+        inset 0 2px 4px rgba(255, 255, 255, 0.92);
 }
 
 .stand-pillar {
     width: 34px;
     height: 16px;
     margin-top: -3px;
-    background: linear-gradient(90deg, #cbb0ba 0%, #fff8fa 45%, #bfa2ad 100%);
+    background: linear-gradient(90deg, #c4a498 0%, #fff9f5 45%, #b59488 100%);
     clip-path: polygon(18% 0%, 82% 0%, 100% 100%, 0% 100%);
 }
 
 .stand-base {
-    width: 110px;
+    width: 112px;
     height: 13px;
     margin-top: -3px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #fff9fb 0%, #e8d4dc 65%, #bfa2ad 100%);
-    border: 1px solid rgba(240, 205, 165, 0.6);
+    background: linear-gradient(180deg, #fffaf7 0%, #ebd7ce 65%, #b8988c 100%);
+    border: 1px solid rgba(242, 204, 158, 0.65);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
 }
 
-/* Glow lembut di bawah cake stand */
+/* Glow hangat coklat-stroberi di bawah cake stand */
 .cake-container::after {
     content: '';
     position: absolute;
     bottom: -12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 270px;
+    width: 275px;
     height: 55px;
-    background: radial-gradient(ellipse, rgba(255, 182, 193, 0.2), transparent 70%);
+    background: radial-gradient(ellipse, rgba(255, 150, 175, 0.22) 0%, rgba(160, 90, 60, 0.12) 45%, transparent 72%);
     border-radius: 50%;
     z-index: 0;
 }

@@ -3,7 +3,7 @@
 // ==========================================
 (function () {
     const PARTICLE_COUNT = 80;
-    const LOVE_TEXTS = ['I love you', 'pricilia', 'desmarani', 'ily', '♡', 'luv u', 'pricilia', 'desmarani'];
+    const LOVE_TEXTS = ['I love you', 'more', 'then everything', 'ily', '♡', 'luv u', 'lovee', 'love u'];
 
     // Parametric heart shape formula
     function heartX(t) {
@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "170726";
+        const SECRET_PIN = "1101";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -369,72 +369,312 @@
 })();
 
 // ==========================================
-// 1. FUNGSI FOTO MEMBESAR (LIGHTBOX) & PEMUTAR MUSIK
+// 1. FUNGSI LIGHTBOX, PEMUTAR SPOTIFY/YOUTUBE & INTERACTIVE DECK "THE LITTLE THINGS"
 // ==========================================
-document.addEventListener("DOMContentLoaded", function () {
-    const daftarFoto = document.querySelectorAll('.gallery-scroll img, .polaroid, .planet-card');
+let bgMusicAutoPausedByModal = false;
+
+// Konversi otomatis link YouTube biasa / shorts / youtu.be menjadi link embed agar selalu bisa diputar
+function normalizeEmbedUrl(rawUrl) {
+    if (!rawUrl) return "";
+    const url = rawUrl.trim();
+
+    if (url.includes('youtube.com/embed/')) {
+        return url;
+    }
+
+    // Deteksi youtu.be/VIDEO_ID, youtube.com/watch?v=VIDEO_ID, youtube.com/shorts/VIDEO_ID
+    const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?.*v=|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
+    if (ytMatch && ytMatch[1]) {
+        return 'https://www.youtube.com/embed/' + ytMatch[1] + '?autoplay=1&rel=0';
+    }
+
+    return url;
+}
+
+function bukaModalDariElemen(el) {
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
-    const modalIframe = document.getElementById('modal-iframe'); // Panggil elemen iframe
+    const modalIframe = document.getElementById('modal-iframe');
     const modalCaption = document.getElementById('modal-caption');
+    if (!modal || !modalImg || !modalIframe) return;
 
-    if (daftarFoto.length > 0 && modal && modalImg) {
-        daftarFoto.forEach(foto => {
-            foto.addEventListener('click', function () {
+    // Reset konten modal
+    if (modalCaption) modalCaption.innerText = "";
+    modalImg.style.display = 'block';
+    modalImg.style.aspectRatio = "";
+    modalIframe.style.display = 'none';
+    modalIframe.src = "";
 
-                // Reset layar setiap kali diklik
-                if (modalCaption) modalCaption.innerText = "";
-                modalImg.style.display = 'block'; // Tampilkan foto sebagai default
-                modalIframe.style.display = 'none'; // Sembunyikan musik sebagai default
-                modalIframe.src = ""; // Kosongkan lagu sebelumnya
+    // A. JIKA KARTU MEMILIKI EMBED (Spotify / YouTube / Facebook)
+    if (el.classList.contains('planet-card') && el.hasAttribute('data-embed')) {
+        modalImg.style.display = 'none';
+        modalIframe.style.display = 'block';
 
-                // A. JIKA YANG DIKLIK ADALAH KARTU LAGU/VIDEO (Punya data-embed)
-                if (this.classList.contains('planet-card') && this.hasAttribute('data-embed')) {
-                    modalImg.style.display = 'none'; // Sembunyikan foto
-                    modalIframe.style.display = 'block'; // Tampilkan alat musik/video
+        const rawUrl = el.getAttribute('data-embed');
+        const embedUrl = normalizeEmbedUrl(rawUrl);
+        modalIframe.src = embedUrl;
 
-                    const embedUrl = this.getAttribute('data-embed');
-                    modalIframe.src = embedUrl; // Masukkan link
+        modalIframe.classList.remove('iframe-spotify', 'iframe-youtube', 'iframe-facebook');
+        if (embedUrl.includes('youtube.com') || embedUrl.includes('youtu.be')) {
+            modalIframe.classList.add('iframe-youtube');
+        } else if (embedUrl.includes('spotify.com')) {
+            modalIframe.classList.add('iframe-spotify');
+        } else if (embedUrl.includes('facebook.com')) {
+            modalIframe.classList.add('iframe-facebook');
+        }
 
-                    // Hapus class lama
-                    modalIframe.classList.remove('iframe-spotify', 'iframe-youtube', 'iframe-facebook');
+        // Pause musik latar sementara agar suara lagu/video YouTube tidak bertabrakan
+        const bgMusic = document.getElementById('bg-music');
+        if (bgMusic && !bgMusic.paused) {
+            bgMusic.pause();
+            bgMusicAutoPausedByModal = true;
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            if (iconPlay) iconPlay.style.display = 'block';
+            if (iconPause) iconPause.style.display = 'none';
+        }
 
-                    // Deteksi platform untuk penyesuaian rasio (16:9 untuk YouTube, Kotak untuk Spotify, 9:16 untuk Facebook)
-                    if (embedUrl.includes('youtube.com') || embedUrl.includes('youtu.be')) {
-                        modalIframe.classList.add('iframe-youtube');
-                    } else if (embedUrl.includes('spotify.com')) {
-                        modalIframe.classList.add('iframe-spotify');
-                    } else if (embedUrl.includes('facebook.com')) {
-                        modalIframe.classList.add('iframe-facebook');
+        const customCaption = el.getAttribute('data-caption');
+        const fallbackEl = el.querySelector('.planet-caption');
+        const teksCaption = customCaption ? customCaption : (fallbackEl ? fallbackEl.innerText : '');
+        if (modalCaption) modalCaption.innerText = teksCaption;
+    }
+    // B. JIKA KARTU THE LITTLE THINGS BIASA (Foto)
+    else if (el.classList.contains('planet-card')) {
+        const imgEl = el.querySelector('img');
+        if (imgEl) modalImg.src = imgEl.src;
+        modalImg.style.aspectRatio = "3 / 4";
+
+        const customCaption = el.getAttribute('data-caption');
+        const fallbackEl = el.querySelector('.planet-caption');
+        const teksCaption = customCaption ? customCaption : (fallbackEl ? fallbackEl.innerText : '');
+        if (modalCaption) modalCaption.innerText = teksCaption;
+    }
+    // C. JIKA POLAROID
+    else if (el.classList.contains('polaroid')) {
+        const imgEl = el.querySelector('img');
+        if (imgEl) modalImg.src = imgEl.src;
+        modalImg.style.aspectRatio = "3 / 4";
+    }
+    // D. JIKA GALERI KENANGAN
+    else {
+        modalImg.src = el.src;
+        modalImg.style.aspectRatio = "9 / 16";
+    }
+
+    modal.classList.add('show-modal');
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    // 1A. Pasang klik lightbox untuk Galeri & Polaroid
+    const daftarFotoBiasa = document.querySelectorAll('.gallery-scroll img, .polaroid');
+    daftarFotoBiasa.forEach(foto => {
+        foto.addEventListener('click', function () {
+            bukaModalDariElemen(this);
+        });
+    });
+
+    // 1B. Inisialisasi Interactive Collector Deck ("The little things i know about you")
+    const ltStage = document.getElementById('lt-stage');
+    const ltCards = Array.from(document.querySelectorAll('.lt-card'));
+    const ltTabs = Array.from(document.querySelectorAll('.lt-tab'));
+    const ltDots = Array.from(document.querySelectorAll('.lt-dot'));
+    const ltPrevBtn = document.getElementById('lt-prev-btn');
+    const ltNextBtn = document.getElementById('lt-next-btn');
+
+    if (ltCards.length > 0) {
+        let activeIdx = 0;
+        const total = ltCards.length;
+
+        // Sinkronkan teks jawaban kartu dari data-caption secara otomatis
+        ltCards.forEach(card => {
+            const cap = card.getAttribute('data-caption');
+            const ansEl = card.querySelector('.lt-card-answer');
+            if (cap && ansEl) {
+                ansEl.textContent = cap;
+            }
+        });
+
+        function getBaseTransform(diff) {
+            const isMobile = window.innerWidth <= 600;
+            if (diff === 0) {
+                return 'translate3d(0px, 0px, 55px) rotateZ(0deg) rotateY(0deg) scale(1)';
+            }
+            if (Math.abs(diff) === 1) {
+                const dir = diff > 0 ? 1 : -1;
+                const tx = isMobile ? 58 * dir : 106 * dir;
+                const rz = isMobile ? 6.5 * dir : 8 * dir;
+                const ry = isMobile ? -12 * dir : -14 * dir;
+                const sc = isMobile ? 0.86 : 0.88;
+                return `translate3d(${tx}px, 14px, -25px) rotateZ(${rz}deg) rotateY(${ry}deg) scale(${sc})`;
+            }
+            const dir = diff > 0 ? 1 : -1;
+            const tx = isMobile ? 96 * dir : 184 * dir;
+            const rz = isMobile ? 12 * dir : 14.5 * dir;
+            const ry = isMobile ? -18 * dir : -22 * dir;
+            const sc = isMobile ? 0.74 : 0.76;
+            return `translate3d(${tx}px, 30px, -85px) rotateZ(${rz}deg) rotateY(${ry}deg) scale(${sc})`;
+        }
+
+        function renderDeck() {
+            ltCards.forEach((card, idx) => {
+                // Circular signed offset dalam rentang [-2, -1, 0, 1, 2]
+                let diff = idx - activeIdx;
+                if (diff > Math.floor(total / 2)) diff -= total;
+                if (diff < -Math.floor(total / 2)) diff += total;
+
+                card.classList.remove('is-tilting');
+                card.style.transition = '';
+                card.style.transform = getBaseTransform(diff);
+
+                if (diff === 0) {
+                    card.classList.add('is-active');
+                    card.style.zIndex = '10';
+                    card.style.opacity = '1';
+                    card.style.filter = 'brightness(1)';
+                } else if (Math.abs(diff) === 1) {
+                    card.classList.remove('is-active');
+                    card.style.zIndex = '7';
+                    card.style.opacity = '0.76';
+                    card.style.filter = 'brightness(0.66)';
+                } else {
+                    card.classList.remove('is-active');
+                    card.style.zIndex = '4';
+                    card.style.opacity = '0.4';
+                    card.style.filter = 'brightness(0.46)';
+                }
+            });
+
+            // Update tab aktif & dot aktif
+            ltTabs.forEach((tab, i) => tab.classList.toggle('active', i === activeIdx));
+            ltDots.forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
+
+            // Update warna ambient aura sesuai kartu aktif
+            if (ltStage) {
+                const theme = ltCards[activeIdx].getAttribute('data-theme') || 'peach';
+                ltStage.setAttribute('data-mood', theme);
+            }
+        }
+
+        function setActiveCard(newIndex) {
+            activeIdx = ((newIndex % total) + total) % total;
+            renderDeck();
+        }
+
+        // Klik kartu: jika kartu samping -> bawa ke tengah; jika sudah di tengah -> buka foto / putar YouTube & Spotify
+        ltCards.forEach((card, idx) => {
+            card.addEventListener('click', function (e) {
+                if (e.target.closest('.lt-heart-btn')) return;
+                if (idx !== activeIdx) {
+                    setActiveCard(idx);
+                } else {
+                    bukaModalDariElemen(card);
+                }
+            });
+
+            // Efek 3D Holographic Tilt halus khusus pada kartu aktif (Desktop pointer)
+            card.addEventListener('mousemove', function (e) {
+                if (idx !== activeIdx) return;
+                const rect = card.getBoundingClientRect();
+                const relX = (e.clientX - rect.left) / rect.width;
+                const relY = (e.clientY - rect.top) / rect.height;
+                const rotY = (relX - 0.5) * 14;
+                const rotX = (0.5 - relY) * 12;
+
+                card.classList.add('is-tilting');
+                card.style.transition = 'transform 0.12s ease-out';
+                card.style.setProperty('--glare-x', (relX * 100).toFixed(1) + '%');
+                card.style.setProperty('--glare-y', (relY * 100).toFixed(1) + '%');
+                card.style.transform = `translate3d(0px, -4px, 65px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', function () {
+                if (idx !== activeIdx) return;
+                card.classList.remove('is-tilting');
+                card.style.transition = '';
+                card.style.transform = getBaseTransform(0);
+            });
+
+            // Tombol Hati Interaktif (Like + Burst Hati Melayang)
+            const heartBtn = card.querySelector('.lt-heart-btn');
+            if (heartBtn) {
+                heartBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const liked = heartBtn.classList.toggle('is-liked');
+                    heartBtn.textContent = liked ? '♥' : '♡';
+
+                    if (liked) {
+                        const symbols = ['♥', '✦', '♡', '💖'];
+                        for (let i = 0; i < 5; i++) {
+                            const spark = document.createElement('span');
+                            spark.className = 'lt-floating-heart';
+                            spark.textContent = symbols[i % symbols.length];
+                            spark.style.right = (16 + (Math.random() * 16 - 8)) + 'px';
+                            spark.style.top = '18px';
+                            spark.style.color = i % 2 === 0 ? '#ff8fab' : '#ffe49e';
+                            spark.style.setProperty('--hx', (-22 + Math.random() * 44).toFixed(1) + 'px');
+                            spark.style.setProperty('--hr', (-25 + Math.random() * 50).toFixed(0) + 'deg');
+                            card.appendChild(spark);
+                            setTimeout(() => spark.remove(), 1000);
+                        }
                     }
+                });
+            }
+        });
 
-                    const customCaption = this.getAttribute('data-caption');
-                    const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
-                    if (modalCaption) modalCaption.innerText = teksCaption;
-                }
-                // B. JIKA YANG DIKLIK ADALAH KARTU 3D BIASA (Bukan Lagu)
-                else if (this.classList.contains('planet-card')) {
-                    modalImg.src = this.querySelector('img').src;
-                    modalImg.style.aspectRatio = "3 / 4";
-
-                    const customCaption = this.getAttribute('data-caption');
-                    const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
-                    if (modalCaption) modalCaption.innerText = teksCaption;
-                }
-                // C. JIKA YANG DIKLIK ADALAH POLAROID
-                else if (this.classList.contains('polaroid')) {
-                    modalImg.src = this.querySelector('img').src;
-                    modalImg.style.aspectRatio = "3 / 4";
-                }
-                // D. JIKA YANG DIKLIK ADALAH GALERI CINTA
-                else {
-                    modalImg.src = this.src;
-                    modalImg.style.aspectRatio = "9 / 16";
-                }
-
-                modal.classList.add('show-modal');
+        // Klik Tab Kategori & Dot Indikator
+        ltTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const idx = parseInt(tab.getAttribute('data-index'), 10);
+                if (!isNaN(idx)) setActiveCard(idx);
             });
         });
+
+        ltDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.getAttribute('data-index'), 10);
+                if (!isNaN(idx)) setActiveCard(idx);
+            });
+        });
+
+        if (ltPrevBtn) ltPrevBtn.addEventListener('click', () => setActiveCard(activeIdx - 1));
+        if (ltNextBtn) ltNextBtn.addEventListener('click', () => setActiveCard(activeIdx + 1));
+
+        // Gestur Swipe Kiri / Kanan di Layar Sentuh (HP)
+        if (ltStage) {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            let isSwiping = false;
+
+            ltStage.addEventListener('touchstart', function (e) {
+                if (e.touches.length !== 1) return;
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+                isSwiping = true;
+            }, { passive: true });
+
+            ltStage.addEventListener('touchend', function (e) {
+                if (!isSwiping || e.changedTouches.length === 0) return;
+                isSwiping = false;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+
+                // Pastikan gerakan dominan horizontal agar tidak mengganggu scroll halaman
+                if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (dx < 0) {
+                        setActiveCard(activeIdx + 1);
+                    } else {
+                        setActiveCard(activeIdx - 1);
+                    }
+                }
+            }, { passive: true });
+        }
+
+        // Responsif saat ukuran layar berubah
+        window.addEventListener('resize', renderDeck);
+
+        // Render posisi awal
+        renderDeck();
     }
 
     const semuaTeksKetikan = document.querySelectorAll('.typing-text');
@@ -444,16 +684,34 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-// Fungsi Menutup Layar & Mematikan Lagu
-function tutupModal() {
+// Fungsi Menutup Layar & Menghentikan Lagu/Video Embed
+function tutupModal(event) {
+    // Jika user mengeklik tepat pada gambar/iframe, jangan tutup modal tanpa sengaja
+    if (event && (event.target.id === 'modal-img' || event.target.id === 'modal-iframe')) {
+        return;
+    }
+
     const modal = document.getElementById('image-modal');
     const modalIframe = document.getElementById('modal-iframe');
 
     if (modal) {
         modal.classList.remove('show-modal');
-        // KUNCI PENTING: Mengosongkan src agar lagu berhenti berputar saat ditutup
         if (modalIframe) {
             modalIframe.src = "";
+        }
+    }
+
+    // Lanjutkan kembali musik latar jika sebelumnya di-pause otomatis oleh modal embed
+    if (bgMusicAutoPausedByModal) {
+        bgMusicAutoPausedByModal = false;
+        const bgMusic = document.getElementById('bg-music');
+        if (bgMusic) {
+            bgMusic.play().then(() => {
+                const iconPlay = document.getElementById('icon-play');
+                const iconPause = document.getElementById('icon-pause');
+                if (iconPlay) iconPlay.style.display = 'none';
+                if (iconPause) iconPause.style.display = 'block';
+            }).catch(() => { });
         }
     }
 }
